@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="Mizan-e-Rahmath: Zakat, Nisab, Qurbani, Wirasat, Fitrana and Ushr calculators." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <title>Mizan-e-Rahmath | Ahlus Sunnah Zakat, Nisab, Qurbani & Wirasat Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      header, .no-print { display: none !important; }
+      .print-block { display: block !important; }
+      .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-800 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & GLOBAL CONTROLS                                          -->
+  <!-- ===================================================================== -->
+  <header class="bg-gradient-to-r from-teal-950 via-emerald-950 to-teal-900 text-white shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 pt-5 pb-0 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-1">
+            <span class="font-arabic text-base">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</span>
+            <span>•</span>
+            <span>Ahlus Sunnah Wal Jama'ah</span>
+            <span>•</span>
+            <span class="text-teal-200">Ishq-e-Ghouse Organization</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex flex-wrap items-baseline gap-2.5">
+            <span>Mizan-e-Rahmath</span>
+            <span class="text-sm sm:text-lg font-medium text-amber-300">Zakat, Nisab, Qurbani & Wirasat Suite</span>
+          </h1>
+          <p class="text-teal-200 text-xs sm:text-sm mt-1">
+            Authentic Sunni Fiqh calculator with Hyderabad & Global Bullion Rates, 50-Year Historical Lookup, and Smart Fara'id Engine.
+          </p>
+        </div>
+
+        <!-- Global Location, Currency & Print Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <div class="bg-teal-950/80 border border-teal-700/70 rounded-xl px-3 py-2 flex items-center gap-2">
+            <label for="locationMarket" class="text-[11px] font-semibold text-teal-200 uppercase">City:</label>
+            <select id="locationMarket" onchange="handleLocationChange()" class="bg-teal-900 text-white text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1 border border-teal-600 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+              <option value="HYD" data-curr="INR" data-g24="13293" data-g22="12238" data-g18="10020" data-silver="175" selected>Hyderabad, IN (INR)</option>
+              <option value="MUM" data-curr="INR" data-g24="13293" data-g22="12238" data-g18="10020" data-silver="175">Mumbai, IN (INR)</option>
+              <option value="DEL" data-curr="INR" data-g24="13310" data-g22="12255" data-g18="10035" data-silver="175">Delhi, IN (INR)</option>
+              <option value="BLR" data-curr="INR" data-g24="13293" data-g22="12238" data-g18="10020" data-silver="175">Bengaluru, IN (INR)</option>
+              <option value="CHN" data-curr="INR" data-g24="13350" data-g22="12290" data-g18="10065" data-silver="185">Chennai, IN (INR)</option>
+              <option value="RUH" data-curr="SAR" data-g24="545" data-g22="500" data-g18="409" data-silver="6.80">Riyadh, SA (SAR)</option>
+              <option value="DXB" data-curr="AED" data-g24="535" data-g22="491" data-g18="401" data-silver="6.65">Dubai, UAE (AED)</option>
+              <option value="LON" data-curr="GBP" data-g24="114" data-g22="104.5" data-g18="85.5" data-silver="1.42">London, UK (GBP)</option>
+              <option value="NYC" data-curr="USD" data-g24="145" data-g22="133" data-g18="108.75" data-silver="1.80">New York, US (USD)</option>
+              <option value="EUR" data-curr="EUR" data-g24="134" data-g22="123" data-g18="100.5" data-silver="1.66">Europe (EUR)</option>
+            </select>
+          </div>
+
+          <div class="bg-teal-950/80 border border-teal-700/70 rounded-xl px-3 py-2 flex items-center gap-2">
+            <label for="globalCurrency" class="text-[11px] font-semibold text-teal-200 uppercase">Currency:</label>
+            <select id="globalCurrency" onchange="handleCurrencyChange()" class="bg-teal-900 text-white text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1 border border-teal-600 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="SAR">SAR (ر.س)</option>
+              <option value="AED">AED (د.إ)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+
+          <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-300 text-teal-950 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-1.5 sm:gap-2 mt-6 border-b border-teal-800">
+        <button id="tab-zakat" onclick="switchTab('zakat')" class="px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 bg-slate-50 text-teal-950 shadow-sm cursor-pointer">
+          <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Zakat Calculator
+        </button>
+        <button id="tab-nisab" onclick="switchTab('nisab')" class="px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 text-teal-100 hover:bg-teal-800/50 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Saheb-e-Nisab & Qurbani
+        </button>
+        <button id="tab-wirasat" onclick="switchTab('wirasat')" class="px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 text-teal-100 hover:bg-teal-800/50 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Wirasat (Inheritance)
+        </button>
+        <button id="tab-fitrana" onclick="switchTab('fitrana')" class="px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 text-teal-100 hover:bg-teal-800/50 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          Fitrana, Ushr & Hijri
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: ZAKAT CALCULATOR                                             -->
+    <!-- =================================================================== -->
+    <section id="section-zakat" class="space-y-6">
+
+      <!-- Bullion Rate & 50-Year Historical Lookup Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-teal-950">1. Gold & Silver Market Rates (Today or Past 50 Years)</h2>
+              <span id="rateSourceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">
+                Hyderabad Calibrated Rate
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Select today's date or any past date (1976–2026) for missed Zakat calculations, or manually edit any rate below.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Valuation Date (1976–2026)</label>
+              <input type="date" id="zakatDateInput" min="1976-01-01" max="2026-12-31" value="2026-12-06" onchange="applyHistoricalOrCurrentRate()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Quick Jump Past Zakat</label>
+              <select id="quickYearJump" onchange="jumpYearsBack()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none cursor-pointer">
+                <option value="0" selected>Today (Dec 2026)</option>
+                <option value="1">1 Year Ago (2025)</option>
+                <option value="2">2 Years Ago (2024)</option>
+                <option value="3">3 Years Ago (2023)</option>
+                <option value="5">5 Years Ago (2021)</option>
+                <option value="10">10 Years Ago (2016)</option>
+                <option value="15">15 Years Ago (2011)</option>
+                <option value="20">20 Years Ago (2006)</option>
+                <option value="30">30 Years Ago (1996)</option>
+                <option value="40">40 Years Ago (1986)</option>
+                <option value="50">50 Years Ago (1976)</option>
+              </select>
+            </div>
+
+            <div class="self-end">
+              <button onclick="fetchLiveOnlineRates()" id="fetchOnlineBtn" class="bg-teal-900 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Sync Live Spot
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Per-Gram Metal Rates -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+            <label class="block text-[11px] font-bold text-amber-900 uppercase">24K Gold / Gram (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="rateGold24" value="13293" min="0" step="any" oninput="syncCaratsFrom24K(); calculateZakat();" class="mt-1.5 w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-3.5">
+            <label class="block text-[11px] font-bold text-amber-900 uppercase">22K Gold / Gram (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="rateGold22" value="12238" min="0" step="any" oninput="calculateZakat()" class="mt-1.5 w-full bg-white border border-amber-200 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div class="bg-amber-50/40 border border-amber-200 rounded-xl p-3.5">
+            <label class="block text-[11px] font-bold text-amber-900 uppercase">18K Gold / Gram (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="rateGold18" value="10020" min="0" step="any" oninput="calculateZakat()" class="mt-1.5 w-full bg-white border border-amber-200 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          </div>
+          <div class="bg-slate-100/80 border border-slate-300 rounded-xl p-3.5">
+            <label class="block text-[11px] font-bold text-slate-700 uppercase">Silver / Gram (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="rateSilver" value="175" min="0" step="any" oninput="calculateZakat()" class="mt-1.5 w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Fiqh Settings Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nisab Threshold Basis</label>
+            <select id="nisabBasis" onchange="calculateZakat()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="silver" selected>Silver Nisab (612.36g / 52.5 Tola) — Recommended</option>
+              <option value="gold">Gold Nisab (87.48g / 7.5 Tola)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Madhhab / Jewelry Ruling</label>
+            <select id="zakatMadhhab" onchange="calculateZakat()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="hanafi" selected>Hanafi (All Gold & Silver Jewelry Zakatable)</option>
+              <option value="jumhur">Shafi'i / Maliki / Hanbali (Regular Personal Jewelry Exempt)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Hawl (1 Lunar Year) Status</label>
+            <select id="zakatHawl" onchange="calculateZakat()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="yes" selected>Completed 1 Lunar Year (354 Days)</option>
+              <option value="no">Not Yet Completed 1 Lunar Year</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Asset Input & Live Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left 7 Columns: Detailed Asset & Liability Inputs -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- A. Gold & Silver Holdings with Unit Switcher -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                A. Gold & Silver Holdings
+              </h3>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-slate-500">Weight Unit:</span>
+                <select id="metalWeightUnit" onchange="calculateZakat()" class="bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer">
+                  <option value="1" selected>Grams (g)</option>
+                  <option value="11.664">Tolas (1 Tola = 11.664g)</option>
+                  <option value="8">Sovereigns / Pavans (1 Pavan = 8g)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">24K Gold (<span class="unit-label">Grams</span>)</label>
+                <input type="number" id="qtyGold24" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">22K Gold Jewelry (<span class="unit-label">Grams</span>)</label>
+                <input type="number" id="qtyGold22" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">18K Gold Jewelry (<span class="unit-label">Grams</span>)</label>
+                <input type="number" id="qtyGold18" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Silver Jewelry / Coins / Bars (<span class="unit-label">Grams</span>)</label>
+                <input type="number" id="qtySilver" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+            </div>
+            <p id="jumhurJewelryHint" class="hidden mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <strong>Jumhur Fiqh Note:</strong> Regular personal-use gold/silver jewelry is exempt. Enter only bullion, coins, or jewelry held for savings/investment.
+            </p>
+          </div>
+
+          <!-- B. Cash, Bank Balances & Investments -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+              B. Cash, Bank Accounts & Financial Investments
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Cash in Hand & Home Safe (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valCashHand" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Savings, Current & FD Principal (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valCashBank" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Shares, Mutual Funds & Sukuk (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valInvestments" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Recoverable Loans Given to Others (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valLoansGiven" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Business Inventory, Real Estate & Vehicles -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              C. Business Merchandise, Property & Vehicles
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Business Trade Goods / Stock (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valBusinessStock" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Plots / Flats Bought for Resale (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valResaleProp" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Saved Rental Income (Property / Fleet) (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valRentalSaved" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Vehicles Classification</label>
+                <select id="vehicleUsageType" onchange="calculateZakat()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none">
+                  <option value="personal" selected>Personal / Family Use (Exempt)</option>
+                  <option value="commercial">Commercial / Taxi / Transport (Rental Profit Zakatable)</option>
+                  <option value="resale">Showroom / Bought for Resale (2.5% on Market Value)</option>
+                </select>
+              </div>
+              <div id="vehicleResaleBox" class="hidden sm:col-span-2 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <label class="block text-xs font-bold text-emerald-950 mb-1">Market Value of Vehicles Held for Resale (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="valVehicleResale" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-white border border-emerald-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- D. Zakat al-An'am: Camels, Cows/Buffaloes & Sheep/Goats -->
+          <div class="bg-white rounded-2xl shadow-sm border border-amber-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                D. Livestock (Camels, Cows/Buffaloes & Sheep/Goats)
+              </h3>
+              <select id="livestockType" onchange="calculateZakat()" class="bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer">
+                <option value="saimah" selected>Sa'imah (Free-Grazing Majority of Year)</option>
+                <option value="malufah">Ma'lufah (Stall-Fed / Fodder-Fed — Exempt)</option>
+                <option value="trade">Livestock Trading Stock (2.5% on Value)</option>
+              </select>
+            </div>
+
+            <div id="livestockHerdGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Camels (Nisab: 5+)</label>
+                <input type="number" id="countCamels" placeholder="0" min="0" step="1" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Cows / Buffaloes (Nisab: 30+)</label>
+                <input type="number" id="countCows" placeholder="0" min="0" step="1" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Sheep / Goats (Nisab: 40+)</label>
+                <input type="number" id="countSheep" placeholder="0" min="0" step="1" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div id="livestockTradeBox" class="hidden">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Market Value of Livestock Held for Trade (<span class="curr-sym">₹</span>)</label>
+              <input type="number" id="valLivestockTrade" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- E. Deductible Liabilities -->
+          <div class="bg-white rounded-2xl shadow-sm border border-rose-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-rose-950 flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              E. Deductible Short-Term Liabilities
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Immediate Personal Debts / Unpaid Mahr (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="debtPersonal" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-rose-50/40 border border-rose-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Business Payables / Due Taxes & Bills (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="debtBusiness" placeholder="0" min="0" step="any" oninput="calculateZakat()" class="w-full px-3.5 py-2 bg-rose-50/40 border border-rose-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Sticky Summary & 8 Asnaf Allocator -->
+        <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-4">
+          <div class="bg-gradient-to-br from-teal-950 via-emerald-950 to-teal-900 text-white rounded-2xl shadow-xl p-6 border border-teal-700">
+            <div class="flex items-center justify-between border-b border-teal-800 pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Zakat Assessment</span>
+                <h3 class="text-xl font-bold mt-0.5">Summary & Payable</h3>
+              </div>
+              <span id="zakatStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-200 border border-teal-600">
+                Below Nisab
+              </span>
+            </div>
+
+            <div class="space-y-2.5 py-4 text-sm border-b border-teal-800/80">
+              <div class="flex justify-between text-teal-100">
+                <span>Active Nisab Threshold:</span>
+                <span id="displayNisabThreshold" class="font-bold text-amber-300">₹1,07,163</span>
+              </div>
+              <div class="flex justify-between text-teal-100">
+                <span>Gold & Silver Valuation:</span>
+                <span id="displayMetalsVal" class="font-semibold">₹0</span>
+              </div>
+              <div class="flex justify-between text-teal-100">
+                <span>Cash, Bank & Investments:</span>
+                <span id="displayCashVal" class="font-semibold">₹0</span>
+              </div>
+              <div class="flex justify-between text-teal-100">
+                <span>Business, Property & Vehicles:</span>
+                <span id="displayBusinessVal" class="font-semibold">₹0</span>
+              </div>
+              <div class="flex justify-between text-white font-semibold pt-2 border-t border-teal-800/60">
+                <span>Total Gross Zakatable Assets:</span>
+                <span id="displayGrossVal">₹0</span>
+              </div>
+              <div class="flex justify-between text-rose-300">
+                <span>Less: Deductible Liabilities:</span>
+                <span id="displayDebtVal">- ₹0</span>
+              </div>
+              <div class="flex justify-between text-base font-bold text-amber-300 pt-2 border-t border-teal-800">
+                <span>Net Zakatable Wealth:</span>
+                <span id="displayNetVal">₹0</span>
+              </div>
+            </div>
+
+            <!-- Final Zakat Due Box -->
+            <div class="mt-4 bg-teal-900/90 border border-amber-400/50 rounded-xl p-4 text-center">
+              <span class="text-xs uppercase tracking-wider text-teal-200 block">Total Cash Zakat Payable (2.5%)</span>
+              <div id="displayZakatDue" class="text-3xl sm:text-4xl font-extrabold text-amber-300 mt-1">
+                ₹0
+              </div>
+              <p id="displayZakatNote" class="text-xs text-teal-200 mt-2">
+                Enter your assets on the left to calculate your Zakat obligation.
+              </p>
+            </div>
+
+            <!-- Livestock Zakat Output Box -->
+            <div id="livestockDueContainer" class="hidden mt-4 bg-amber-950/80 border border-amber-400/60 rounded-xl p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                Zakat al-An'am (Livestock Obligation)
+              </div>
+              <ul id="livestockDueItems" class="text-xs text-amber-100 space-y-1 list-disc list-inside"></ul>
+            </div>
+
+            <!-- 8 Asnaf Distribution Planner -->
+            <div id="asnafSplitBox" class="hidden mt-4 bg-black/25 rounded-xl p-3.5 border border-teal-800 space-y-2 text-xs">
+              <div class="font-bold text-amber-300 uppercase tracking-wider">Suggested 8 Asnaf Allocation (Qur'an 9:60)</div>
+              <div class="flex justify-between text-teal-100"><span>Al-Fuqara (Extreme Poor - 40%):</span><strong id="asnafFuqara">₹0</strong></div>
+              <div class="flex justify-between text-teal-100"><span>Al-Masakin (Needy Families - 30%):</span><strong id="asnafMasakin">₹0</strong></div>
+              <div class="flex justify-between text-teal-100"><span>Al-Gharimin (Debt-Ridden - 15%):</span><strong id="asnafGharimin">₹0</strong></div>
+              <div class="flex justify-between text-teal-100"><span>Fi Sabilillah & Travelers (15%):</span><strong id="asnafSabil">₹0</strong></div>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <button onclick="resetZakatForm()" class="w-full py-2.5 px-3 rounded-xl bg-teal-800/80 hover:bg-teal-800 text-teal-100 text-xs font-semibold transition cursor-pointer">
+                Reset Fields
+              </button>
+              <button onclick="copyZakatReport()" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-teal-950 text-xs font-bold transition cursor-pointer">
+                Copy Zakat Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: SAHEB-E-NISAB & QURBANI (UDHIYAH) ELIGIBILITY                -->
+    <!-- =================================================================== -->
+    <section id="section-nisab" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-teal-950">Saheb-e-Nisab & Qurbani (Udhiyah) Calculator</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Checks both Zakat Nisab and Qurbani/Fitrana Nisab (which includes surplus non-essential items above basic needs).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Ahlus Sunnah Madhhab</label>
+              <select id="nqMadhhab" onchange="calculateNisabAndQurbani()" class="bg-teal-900 text-white text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 focus:outline-none cursor-pointer">
+                <option value="hanafi" selected>Hanafi (Qurbani Wajib on Nisab Surplus)</option>
+                <option value="jumhur">Shafi'i / Maliki / Hanbali (Sunnah Mu'akkadah)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Eligible Adult Members</label>
+              <select id="nqFamilyCount" onchange="calculateNisabAndQurbani()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 focus:outline-none cursor-pointer">
+                <option value="1" selected>1 Person (Self)</option>
+                <option value="2">2 Adults (e.g., Husband & Wife)</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+                <option value="5">5 Adults</option>
+                <option value="6">6 Adults</option>
+                <option value="7">7 Adults</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-950 space-y-1">
+          <div><strong>Fiqh Distinction:</strong></div>
+          <div>• <strong>Zakat:</strong> Requires productive wealth (Gold, Silver, Cash, Trade Goods) held for <strong>1 full Lunar Year (Hawl)</strong>.</div>
+          <div>• <strong>Qurbani & Sadaqat al-Fitr (Hanafi):</strong> No 1-year Hawl needed! Includes <strong>surplus items above basic needs (Hajat-e-Asliyah)</strong>—such as extra plots, extra vehicles, or unused items—on the 10th–12th of Dhul Hijjah.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 1. Liquid & Metal Assets -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-4">1. Gold, Silver, Cash & Business Wealth</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Total Gold Value (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqGold" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Total Silver Value (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqSilver" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Cash in Hand & Bank (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqCash" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Business Stock & Investments (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqTrade" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Surplus Non-Essential Items -->
+          <div class="bg-white rounded-2xl shadow-sm border border-amber-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-1">2. Surplus Property & Items Above Basic Needs (Hajat-e-Asliyah)</h3>
+            <p class="text-xs text-slate-500 mb-4">Exclude your primary residence, 1 essential vehicle, regular clothes, and daily household items.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Extra Land / Vacant Plots / Rental Houses (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqSurplusProp" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-amber-50/40 border border-amber-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Extra Vehicles Beyond Daily Need (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqSurplusVeh" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-amber-50/40 border border-amber-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Unused Luxury Items / Appliances Not Used All Year (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqSurplusItems" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-amber-50/40 border border-amber-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Debts & Qurbani Share Planner -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-slate-900 mb-4">3. Debts & Qurbani Share Cost Estimator</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Immediate Debts (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="nqDebt" placeholder="0" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-rose-50/40 border border-rose-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Qurbani Animal / Share</label>
+                <select id="qurbaniAnimal" onchange="calculateNisabAndQurbani()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none">
+                  <option value="cow_share" selected>1/7th Cow/Buffalo Share (1 Share)</option>
+                  <option value="goat">Full Goat / Sheep (1 Share)</option>
+                  <option value="full_cow">Full Cow / Buffalo (7 Shares)</option>
+                  <option value="full_camel">Full Camel (7 Shares)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Cost per Share/Animal (<span class="curr-sym">₹</span>)</label>
+                <input type="number" id="qurbaniShareCost" value="3500" min="0" step="any" oninput="calculateNisabAndQurbani()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Verdict Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-4">
+          <div class="bg-gradient-to-br from-teal-950 via-emerald-950 to-teal-900 text-white rounded-2xl shadow-xl p-6 border border-teal-700">
+            <div class="flex items-center justify-between border-b border-teal-800 pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Fiqh Eligibility Status</span>
+                <h3 class="text-xl font-bold mt-0.5">Saheb-e-Nisab Verdict</h3>
+              </div>
+              <span id="nqBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-200 border border-teal-600">
+                Not Saheb-e-Nisab
+              </span>
+            </div>
+
+            <div class="space-y-2.5 py-4 text-sm border-b border-teal-800/80">
+              <div class="flex justify-between text-teal-100">
+                <span>Silver Nisab Benchmark (612.36g):</span>
+                <span id="nqBenchDisplay" class="font-bold text-amber-300">₹1,07,163</span>
+              </div>
+              <div class="flex justify-between text-teal-100">
+                <span>Net Zakatable Wealth:</span>
+                <span id="nqZakatNetDisplay" class="font-semibold">₹0</span>
+              </div>
+              <div class="flex justify-between text-teal-100">
+                <span>Surplus Non-Essential Assets:</span>
+                <span id="nqSurplusDisplay" class="font-semibold">₹0</span>
+              </div>
+              <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-teal-800">
+                <span>Total Qurbani Net Worth:</span>
+                <span id="nqTotalWorthDisplay">₹0</span>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              <div class="bg-teal-900/80 border border-teal-700 rounded-xl p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-300">1. Zakat Status</div>
+                <div id="nqZakatRuling" class="text-sm font-semibold text-white mt-1">Below Nisab — Zakat Not Obligatory</div>
+              </div>
+              <div class="bg-teal-900/80 border border-amber-400/50 rounded-xl p-3.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">2. Qurbani & Fitrana Status</div>
+                <div id="nqQurbaniRuling" class="text-sm font-semibold text-white mt-1">Qurbani Not Obligatory</div>
+                <p id="nqQurbaniSub" class="text-xs text-teal-200 mt-1">You are eligible to receive Zakat and Qurbani meat.</p>
+              </div>
+            </div>
+
+            <div class="mt-4 bg-black/25 rounded-xl p-4 border border-teal-800 text-center">
+              <span class="text-xs uppercase tracking-wider text-teal-200 block">Required Qurbani Shares & Cost</span>
+              <div id="nqCostOutput" class="text-2xl font-extrabold text-amber-300 mt-1">0 Shares (₹0)</div>
+              <p id="nqCostSub" class="text-xs text-teal-200 mt-1">Select eligible adults and animal type.</p>
+            </div>
+
+            <div class="mt-4 flex gap-2">
+              <button onclick="importZakatToNisab()" class="w-full py-2.5 px-3 rounded-xl bg-teal-800/80 hover:bg-teal-800 text-teal-100 text-xs font-semibold transition cursor-pointer">
+                Import from Zakat Tab
+              </button>
+              <button onclick="copyNisabReport()" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-teal-950 text-xs font-bold transition cursor-pointer">
+                Copy Verdict
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: WIRASAT (ISLAMIC INHERITANCE) CALCULATOR                     -->
+    <!-- =================================================================== -->
+    <section id="section-wirasat" class="hidden space-y-6">
+
+      <!-- Step 1: Estate Valuation & Deductions -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-teal-950">Step 1: Deceased's Estate & Pre-Inheritance Deductions</h2>
+            <p class="text-xs text-slate-500">Burial costs, debts/unpaid Mahr, and valid Wasiyyah (capped at 1/3rd) are deducted first.</p>
+          </div>
+          <div class="bg-emerald-50 text-emerald-950 px-4 py-2 rounded-xl border border-emerald-200 text-right">
+            <span class="text-[11px] uppercase font-bold block text-emerald-700">Net Distributable Estate</span>
+            <span id="wirasatNetEstateDisplay" class="text-lg font-extrabold">₹12,00,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Gross Estate Value (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="estateGross" value="1200000" min="0" step="any" oninput="syncWirasatLocksAndCalc()" class="w-full px-3.5 py-2 bg-emerald-50/40 border border-emerald-300 rounded-xl text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">1. Funeral & Burial Costs (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="estateFuneral" value="0" min="0" step="any" oninput="syncWirasatLocksAndCalc()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">2. Outstanding Debts & Mahr (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="estateDebts" value="0" min="0" step="any" oninput="syncWirasatLocksAndCalc()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">3. Wasiyyah / Will (Max 1/3rd) (<span class="curr-sym">₹</span>)</label>
+            <input type="number" id="estateWasiyyah" value="0" min="0" step="any" oninput="syncWirasatLocksAndCalc()" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            <span id="wasiyyahCapNote" class="hidden text-[11px] text-rose-600 font-semibold">Capped at 1/3rd of remaining estate!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Smart Gender, Marital Status & Dynamic Hajb-Locked Heirs -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-teal-950">Step 2: Deceased Profile & Surviving Heirs</h2>
+            <p class="text-xs text-slate-500">Blocked relatives (e.g., Grandsons when Son is alive, or Siblings when Father/Son is alive) automatically lock per Sunni Fara'id.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Deceased Gender</label>
+              <select id="wirasatGender" onchange="syncWirasatLocksAndCalc()" class="bg-teal-900 text-white text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 focus:outline-none cursor-pointer">
+                <option value="male" selected>Male (Deceased)</option>
+                <option value="female">Female (Deceased)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Marital Status</label>
+              <select id="wirasatMarital" onchange="syncWirasatLocksAndCalc()" class="bg-teal-900 text-white text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 focus:outline-none cursor-pointer">
+                <option value="married" selected>Married (Spouse Alive)</option>
+                <option value="unmarried">Unmarried / Widowed (No Spouse)</option>
+              </select>
+            </div>
+            <div class="self-end">
+              <button onclick="resetWirasatForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Reset Heirs
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heirs Dropdowns Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          
+          <!-- Wives -->
+          <div id="cardWives" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Surviving Wife / Wives</label>
+              <span id="lockWives" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Locked</span>
+            </div>
+            <select id="selWives" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 (None)</option>
+              <option value="1">1 Wife</option>
+              <option value="2">2 Wives</option>
+              <option value="3">3 Wives</option>
+              <option value="4">4 Wives</option>
+            </select>
+          </div>
+
+          <!-- Husband -->
+          <div id="cardHusband" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Surviving Husband</label>
+              <span id="lockHusband" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Locked</span>
+            </div>
+            <select id="selHusband" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 (None)</option>
+              <option value="1">1 Husband</option>
+            </select>
+          </div>
+
+          <!-- Father -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <label class="block text-xs font-bold text-slate-800 mb-1">Father</label>
+            <select id="selFather" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="0" selected>Deceased / Not Alive</option>
+              <option value="1">Alive (1 Father)</option>
+            </select>
+          </div>
+
+          <!-- Mother -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <label class="block text-xs font-bold text-slate-800 mb-1">Mother</label>
+            <select id="selMother" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="0" selected>Deceased / Not Alive</option>
+              <option value="1">Alive (1 Mother)</option>
+            </select>
+          </div>
+
+          <!-- Sons -->
+          <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-200">
+            <label class="block text-xs font-bold text-emerald-950 mb-1">Sons</label>
+            <select id="selSons" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="0" selected>0 Sons</option>
+              <option value="1">1 Son</option>
+              <option value="2">2 Sons</option>
+              <option value="3">3 Sons</option>
+              <option value="4">4 Sons</option>
+              <option value="5">5 Sons</option>
+              <option value="6">6 Sons</option>
+              <option value="7">7 Sons</option>
+              <option value="8">8 Sons</option>
+            </select>
+          </div>
+
+          <!-- Daughters -->
+          <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-200">
+            <label class="block text-xs font-bold text-emerald-950 mb-1">Daughters</label>
+            <select id="selDaughters" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none">
+              <option value="0" selected>0 Daughters</option>
+              <option value="1">1 Daughter</option>
+              <option value="2">2 Daughters</option>
+              <option value="3">3 Daughters</option>
+              <option value="4">4 Daughters</option>
+              <option value="5">5 Daughters</option>
+              <option value="6">6 Daughters</option>
+              <option value="7">7 Daughters</option>
+              <option value="8">8 Daughters</option>
+            </select>
+          </div>
+
+          <!-- Son's Sons (Grandsons) -->
+          <div id="cardGrandsons" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Son's Sons (Grandsons)</label>
+              <span id="lockGrandsons" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked by Son</span>
+            </div>
+            <select id="selGrandsons" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Grandsons</option>
+              <option value="1">1 Grandson</option>
+              <option value="2">2 Grandsons</option>
+              <option value="3">3 Grandsons</option>
+              <option value="4">4 Grandsons</option>
+            </select>
+          </div>
+
+          <!-- Son's Daughters (Granddaughters) -->
+          <div id="cardGranddaughters" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Son's Daughters</label>
+              <span id="lockGranddaughters" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selGranddaughters" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Granddaughters</option>
+              <option value="1">1 Granddaughter</option>
+              <option value="2">2 Granddaughters</option>
+              <option value="3">3 Granddaughters</option>
+              <option value="4">4 Granddaughters</option>
+            </select>
+          </div>
+
+          <!-- Paternal Grandfather -->
+          <div id="cardGrandfather" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Paternal Grandfather (Dada)</label>
+              <span id="lockGrandfather" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked by Father</span>
+            </div>
+            <select id="selGrandfather" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>Deceased / Not Alive</option>
+              <option value="1">Alive</option>
+            </select>
+          </div>
+
+          <!-- Grandmother -->
+          <div id="cardGrandmother" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Grandmother (Dadi / Nani)</label>
+              <span id="lockGrandmother" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked by Mother</span>
+            </div>
+            <select id="selGrandmother" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>Deceased / None Alive</option>
+              <option value="1">1 Grandmother Alive</option>
+              <option value="2">2 Grandmothers Alive (Dadi & Nani)</option>
+            </select>
+          </div>
+
+          <!-- Full Brothers -->
+          <div id="cardFullBros" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Full Brothers (Real)</label>
+              <span id="lockFullBros" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selFullBros" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Full Brothers</option>
+              <option value="1">1 Full Brother</option>
+              <option value="2">2 Full Brothers</option>
+              <option value="3">3 Full Brothers</option>
+              <option value="4">4 Full Brothers</option>
+              <option value="5">5 Full Brothers</option>
+            </select>
+          </div>
+
+          <!-- Full Sisters -->
+          <div id="cardFullSis" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Full Sisters (Real)</label>
+              <span id="lockFullSis" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selFullSis" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Full Sisters</option>
+              <option value="1">1 Full Sister</option>
+              <option value="2">2 Full Sisters</option>
+              <option value="3">3 Full Sisters</option>
+              <option value="4">4 Full Sisters</option>
+              <option value="5">5 Full Sisters</option>
+            </select>
+          </div>
+
+          <!-- Paternal Half-Brothers -->
+          <div id="cardPatBros" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Paternal Half-Brothers</label>
+              <span id="lockPatBros" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selPatBros" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Paternal Brothers</option>
+              <option value="1">1 Paternal Brother</option>
+              <option value="2">2 Paternal Brothers</option>
+              <option value="3">3 Paternal Brothers</option>
+            </select>
+          </div>
+
+          <!-- Paternal Half-Sisters -->
+          <div id="cardPatSis" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Paternal Half-Sisters</label>
+              <span id="lockPatSis" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selPatSis" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Paternal Sisters</option>
+              <option value="1">1 Paternal Sister</option>
+              <option value="2">2 Paternal Sisters</option>
+              <option value="3">3 Paternal Sisters</option>
+            </select>
+          </div>
+
+          <!-- Maternal Siblings -->
+          <div id="cardMatSibs" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2 transition">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-bold text-slate-800">Maternal Siblings (Akhyafi — Same Mother)</label>
+              <span id="lockMatSibs" class="hidden text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">Blocked</span>
+            </div>
+            <select id="selMatSibs" onchange="syncWirasatLocksAndCalc()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none disabled:bg-slate-200 disabled:text-slate-400">
+              <option value="0" selected>0 Maternal Brothers/Sisters</option>
+              <option value="1">1 Maternal Sibling (Brother or Sister)</option>
+              <option value="2">2 Maternal Siblings</option>
+              <option value="3">3 Maternal Siblings</option>
+              <option value="4">4 Maternal Siblings</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Fara'id Results Table & Visual Bar -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-teal-950 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Step 3: Fara'id Distribution Schedule</span>
+            <h3 class="text-lg font-bold">Exact Share Breakdown (Who Gets How Much & Why)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="wirasatCaseBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-100 border border-teal-600">
+              Standard Distribution
+            </span>
+            <button onclick="copyWirasatReport()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-teal-950 text-xs font-bold transition cursor-pointer">
+              Copy Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Share Bar -->
+        <div id="wirasatVisualBarContainer" class="hidden px-6 pt-4 pb-2 bg-slate-50 border-b border-slate-200">
+          <div class="text-[11px] font-bold uppercase text-slate-500 mb-1.5">Visual Share Proportions</div>
+          <div id="wirasatVisualBar" class="w-full h-4 rounded-full overflow-hidden flex bg-slate-200"></div>
+          <div id="wirasatVisualLegend" class="flex flex-wrap gap-3 mt-2 text-xs text-slate-700"></div>
+        </div>
+
+        <!-- Doctrine Banner (Awl / Radd / Umariyyatayn) -->
+        <div id="wirasatDoctrineBanner" class="hidden bg-amber-50 border-b border-amber-200 px-6 py-3 text-xs text-amber-950"></div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-5 font-bold">Surviving Heir</th>
+                <th class="py-3.5 px-4 font-bold text-center">Count</th>
+                <th class="py-3.5 px-4 font-bold">Quranic / Fara'id Share</th>
+                <th class="py-3.5 px-4 font-bold text-right">Share %</th>
+                <th class="py-3.5 px-4 font-bold text-right">Each Heir Gets</th>
+                <th class="py-3.5 px-5 font-bold text-right">Total Group Amount</th>
+              </tr>
+            </thead>
+            <tbody id="wirasatTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tfoot id="wirasatTableFoot" class="bg-emerald-50/70 border-t-2 border-emerald-200 font-bold text-slate-900 text-sm"></tfoot>
+          </table>
+        </div>
+
+        <!-- Blocked Heirs Explanation -->
+        <div id="wirasatBlockedNote" class="hidden px-6 py-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-600">
+          <span class="font-bold text-slate-800 block mb-1">Excluded / Blocked Heirs (Hajb Hirman Rules Applied):</span>
+          <ul id="wirasatBlockedList" class="list-disc list-inside space-y-1"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: FITRANA, FIDYAH, USHR, EPF & HIJRI HAWL TRACKER              -->
+    <!-- =================================================================== -->
+    <section id="section-fitrana" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Card 1: Sadaqat al-Fitr (Fitrana), Fidyah & Kaffarah -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-teal-950">1. Sadaqat al-Fitr (Fitrana) & Fidyah</h2>
+              <p class="text-xs text-slate-500">Obligatory before Eid al-Fitr prayer on every Saheb-e-Nisab Muslim for self & dependents.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Ramadan / Eid</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Prophetic Staple (1 Sa' / Half Sa')</label>
+              <select id="fitranaStaple" onchange="updateFitranaPreset()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-slate-50 focus:ring-2 focus:ring-teal-600 focus:outline-none cursor-pointer">
+                <option value="wheat" data-inr="80" data-usd="5" selected>Wheat / Atta (Half Sa' ≈ 1.75 kg)</option>
+                <option value="barley" data-inr="160" data-usd="8">Barley / Jau (1 Sa' ≈ 3.5 kg)</option>
+                <option value="dates" data-inr="650" data-usd="18">Dates / Khajoor (1 Sa' ≈ 3.5 kg)</option>
+                <option value="raisins" data-inr="950" data-usd="24">Raisins / Kishmish (1 Sa' ≈ 3.5 kg)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Rate per Person (<span class="curr-sym">₹</span>)</label>
+              <input type="number" id="fitranaPerPerson" value="80" min="0" step="any" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Family Members (Including Children)</label>
+              <input type="number" id="fitranaMembers" value="4" min="0" step="1" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Fidyah Days (Missed Fasts - Chronic Illness)</label>
+              <input type="number" id="fidyahDays" value="0" min="0" step="1" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Kaffarah Count (Deliberately Broken Fast = 60 Poor | Broken Oath = 10 Poor)</label>
+              <select id="kaffarahType" onchange="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-slate-50 focus:ring-2 focus:ring-teal-600 focus:outline-none cursor-pointer">
+                <option value="0" selected>None (0 Poor)</option>
+                <option value="10">Broken Oath / Yamin Kaffarah (Feed 10 Poor)</option>
+                <option value="60">Broken Ramadan Fast Kaffarah (Feed 60 Poor)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-teal-950 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-amber-300 block">Total Fitrana + Fidyah + Kaffarah</span>
+              <span id="totalFitranaOutput" class="text-2xl font-extrabold text-white">₹320</span>
+            </div>
+            <div id="fitranaBreakdownText" class="text-xs text-teal-200 text-left sm:text-right">
+              Fitrana (4x): ₹320 • Fidyah (0d): ₹0 • Kaffarah: ₹0
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Hijri Date Converter & Lunar Hawl Anniversary Tracker -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-teal-950">2. Hijri Date & Lunar Hawl (354-Day) Tracker</h2>
+              <p class="text-xs text-slate-500">Find your exact Hijri date & next Zakat anniversary (1 Lunar Year = 354 days).</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-900">Hijri Calendar</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Date You First Reached Nisab</label>
+              <input type="date" id="hawlStartDate" value="2026-12-06" onchange="calculateHijriHawl()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Calendar Basis for Zakat Rate</label>
+              <select id="calendarBasisSelect" onchange="calculateHijriHawl()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-slate-50 focus:ring-2 focus:ring-teal-600 focus:outline-none cursor-pointer">
+                <option value="lunar" selected>Islamic Lunar Year (354 Days → 2.50%)</option>
+                <option value="solar">Gregorian Solar Year (365 Days → 2.577%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Selected Date in Hijri:</span>
+              <strong id="hijriSelectedDisplay" class="text-teal-950">26 Jumada al-Thani 1448 AH</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Next Zakat Due Date (+354 Days):</span>
+              <strong id="nextHawlGregorian" class="text-amber-800">Nov 25, 2027</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600 font-medium">Next Zakat Due Date (Hijri):</span>
+              <strong id="nextHawlHijri" class="text-teal-900">26 Jumada al-Thani 1449 AH</strong>
+            </div>
+            <p class="text-[11px] text-slate-600 pt-1.5 border-t border-amber-200/70">
+              Standard Islamic Lunar rate is <strong>2.50% (1/40th)</strong>. If you calculate Zakat once every 365-day Gregorian year instead, Sunni scholars recommend paying <strong>2.577%</strong> to cover the 11 extra days.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Ushr (Agricultural Produce Zakat) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-teal-950">3. Ushr (Zakat on Crops & Agricultural Harvest)</h2>
+              <p class="text-xs text-slate-500">Due immediately upon harvest (Qur'an 6:141) if yield reaches 5 Wasqs (~653 kg).</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">10% or 5%</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Harvest Weight (kg)</label>
+              <input type="number" id="ushrWeightKg" placeholder="0" min="0" step="any" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Total Harvest Value (<span class="curr-sym">₹</span>)</label>
+              <input type="number" id="ushrTotalValue" placeholder="0" min="0" step="any" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Irrigation Source</label>
+              <select id="ushrIrrigation" onchange="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-slate-50 focus:ring-2 focus:ring-teal-600 focus:outline-none cursor-pointer">
+                <option value="0.10" selected>Rain / River / Natural (10% Ushr)</option>
+                <option value="0.05">Borewell / Canal / Paid Water (5% Nisf Ushr)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between text-xs">
+            <div>
+              <span id="ushrStatusLabel" class="font-bold text-emerald-950 block">Enter harvest weight & value (Nisab: 653 kg)</span>
+              <span class="text-emerald-700">No 1-year Hawl required; due on harvest day.</span>
+            </div>
+            <div id="ushrPayableDisplay" class="text-lg font-extrabold text-emerald-900">₹0</div>
+          </div>
+        </div>
+
+        <!-- Card 4: EPF / Provident Fund & Haram Interest (Riba) Purifier -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-teal-950">4. EPF / Pension & Bank Interest (Riba) Purifier</h2>
+              <p class="text-xs text-slate-500">Separate lawful zakatable savings from conventional bank interest that must be purged.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-900">Purification</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Withdrawable EPF / Gratuity Principal (<span class="curr-sym">₹</span>)</label>
+              <input type="number" id="epfPrincipal" placeholder="0" min="0" step="any" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Conventional Bank Interest / Riba (<span class="curr-sym">₹</span>)</label>
+              <input type="number" id="ribaInterestAmt" placeholder="0" min="0" step="any" oninput="calculateFitranaAndExtras()" class="w-full rounded-xl border border-rose-300 bg-rose-50/40 px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="text-slate-500 block">EPF Zakat Due (2.5%):</span>
+              <strong id="epfZakatOut" class="text-base font-extrabold text-teal-900">₹0</strong>
+            </div>
+            <div>
+              <span class="text-rose-600 block">100% Riba to Purge to Poor:</span>
+              <strong id="ribaPurgeOut" class="text-base font-extrabold text-rose-700">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ISAL-E-SAWAB & SPIRITUAL HERITAGE DEDICATION FOOTER                   -->
+  <!-- ===================================================================== -->
+  <footer class="mt-12 bg-gradient-to-b from-teal-950 via-emerald-950 to-slate-950 text-white border-t-4 border-amber-400">
+    <!-- Subtle Illuminated Marquee / Ribbon -->
+    <div class="bg-amber-400/10 border-b border-amber-400/25 py-2.5 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs sm:text-sm font-medium text-amber-200">
+        <span class="font-arabic text-base text-amber-300">يَا غَوْثَ الْأَعْظَم دَسْتْگِير</span>
+        <span>•</span>
+        <span>In Honor of Sultan-ul-Auliya Hazrath Shaikh Abdul Qadir Jilani <span class="font-arabic text-amber-300">رضي الله عنه</span></span>
+        <span>•</span>
+        <span class="font-semibold text-white">Presented by Ishq-e-Ghouse Organization</span>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-10 sm:px-6 lg:px-8 text-center space-y-6">
+      <!-- App Title & Blessing -->
+      <div>
+        <div class="font-arabic text-2xl sm:text-3xl text-amber-300 mb-1">مِيزَانِ رَحْمَت • Mizan-e-Rahmath</div>
+        <p class="text-xs uppercase tracking-widest text-teal-300 font-semibold">
+          A Sadaqah Jariyah & Educational Initiative by Ishq-e-Ghouse Organization
+        </p>
+      </div>
+
+      <!-- Primary Isal-e-Sawab Dedication Card -->
+      <div class="bg-teal-900/40 backdrop-blur-sm border border-amber-400/40 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+          Humble Isal-e-Sawab Dedication
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-wide">
+          Syed Ashfaq Hussain Suharwardi
+          <span class="block sm:inline font-arabic text-2xl sm:text-3xl text-amber-300 sm:ml-2">رحمة الله عليه</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-teal-100 max-w-2xl mx-auto leading-relaxed">
+          In loving memory, with heartfelt prayers for eternal mercy, forgiveness, and the continuous elevation of his
+          <span class="font-arabic text-lg text-amber-300 font-bold">دَرَجَات</span> (ranks) in Jannat-ul-Firdaus.
+        </p>
+
+        <div class="pt-4 border-t border-teal-800/80 text-xs sm:text-sm text-teal-200 space-y-2.5">
+          <p class="font-semibold text-amber-200">
+            A humble effort associated with the blessed spiritual heritage of Khanqah-e-Suharwardiya
+          </p>
+          <p class="text-white font-bold">
+            Dargah Hazrath Syedna Baba Fakhruddin Suharwardi (Peer Meethe Shah Wali) <span class="font-arabic text-base text-amber-300">رحمة الله عليه</span>, Jalpally, Hyderabad Deccan
+          </p>
+          <p class="text-teal-100">
+            Under the spiritual patronage of <strong class="text-amber-300">Hazrath Shah Muhammed Raheemuddin Suharwardi</strong> <span class="text-teal-300">(Custodian of the Dargah &amp; Peer-o-Murshid of Syed Ashfaq Hussain Suharwardi)</span>
+          </p>
+          <p class="text-teal-100">
+            Inspired and guided into reality through the kind encouragement and direction of <strong class="text-amber-300">Hazrath Syed Abubakr Qadri Jilani</strong> <span class="text-teal-300">(Waris-e-Tabarrukat-e-Muqaddas)</span>
+          </p>
+          <p class="text-teal-300 pt-1.5">
+            Under the spiritual grace of <strong class="text-amber-300">Sultan-ul-Auliya Hazrath Shaikh Abdul Qadir Jilani <span class="font-arabic text-base">رضي الله عنه</span></strong> &amp; <strong class="text-white">Ishq-e-Ghouse Organization</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Supplication Request -->
+      <p class="text-xs text-teal-300/90 max-w-xl mx-auto">
+        Kindly recite <span class="text-amber-300 font-semibold">Surah Al-Fatihah</span> once and <span class="text-amber-300 font-semibold">Surah Al-Ikhlas</span> thrice for the Isal-e-Sawab of the marhoom and all departed souls of the Ummah of Sayyiduna Muhammad <span class="font-arabic text-sm text-amber-300">ﷺ</span>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toastBar" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-teal-950 text-white px-5 py-3 rounded-xl shadow-2xl border border-amber-400/60 text-xs sm:text-sm font-semibold flex items-center gap-2">
+    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    let currentCurrency = 'INR';
+    const CURRENCY_SYMBOLS = { INR: '₹', USD: '$', SAR: 'SAR ', AED: 'AED ', GBP: '£', EUR: '€' };
+    const CURRENCY_USD_FX = { INR: 84.5, USD: 1.0, SAR: 3.75, AED: 3.67, GBP: 0.79, EUR: 0.92 };
+
+    // 50-Year Historical Bullion Table (1976 - 2026) in INR per gram (24K Gold & Silver)
+    // Calibrated up to Dec 2026 (24K Gold ₹13,293/g, Silver ₹175/g)
+    const HISTORICAL_INR_RATES = {
+      1976: { g24: 55, silver: 1.25 },
+      1977: { g24: 60, silver: 1.35 },
+      1978: { g24: 72, silver: 1.50 },
+      1979: { g24: 115, silver: 2.80 },
+      1980: { g24: 152, silver: 3.40 },
+      1981: { g24: 167, silver: 2.75 },
+      1982: { g24: 164, silver: 2.70 },
+      1983: { g24: 180, silver: 3.10 },
+      1984: { g24: 197, silver: 3.55 },
+      1985: { g24: 213, silver: 3.95 },
+      1986: { g24: 224, silver: 4.10 },
+      1987: { g24: 257, silver: 5.10 },
+      1988: { g24: 313, silver: 6.05 },
+      1989: { g24: 314, silver: 6.75 },
+      1990: { g24: 320, silver: 6.45 },
+      1991: { g24: 346, silver: 7.30 },
+      1992: { g24: 433, silver: 8.05 },
+      1993: { g24: 414, silver: 6.50 },
+      1994: { g24: 459, silver: 7.10 },
+      1995: { g24: 468, silver: 6.35 },
+      1996: { g24: 516, silver: 7.30 },
+      1997: { g24: 472, silver: 7.35 },
+      1998: { g24: 404, silver: 8.55 },
+      1999: { g24: 423, silver: 7.85 },
+      2000: { g24: 440, silver: 7.90 },
+      2001: { g24: 430, silver: 7.20 },
+      2002: { g24: 499, silver: 7.85 },
+      2003: { g24: 560, silver: 7.65 },
+      2004: { g24: 585, silver: 11.75 },
+      2005: { g24: 700, silver: 10.65 },
+      2006: { g24: 840, silver: 17.40 },
+      2007: { g24: 1080, silver: 19.50 },
+      2008: { g24: 1250, silver: 23.60 },
+      2009: { g24: 1450, silver: 22.15 },
+      2010: { g24: 1850, silver: 27.25 },
+      2011: { g24: 2640, silver: 56.90 },
+      2012: { g24: 3105, silver: 56.25 },
+      2013: { g24: 2960, silver: 54.00 },
+      2014: { g24: 2800, silver: 43.05 },
+      2015: { g24: 2634, silver: 37.80 },
+      2016: { g24: 2862, silver: 36.95 },
+      2017: { g24: 2966, silver: 37.80 },
+      2018: { g24: 3143, silver: 41.40 },
+      2019: { g24: 3522, silver: 40.60 },
+      2020: { g24: 4865, silver: 63.40 },
+      2021: { g24: 4872, silver: 62.55 },
+      2022: { g24: 5267, silver: 55.10 },
+      2023: { g24: 6533, silver: 78.60 },
+      2024: { g24: 7790, silver: 94.50 },
+      2025: { g24: 10450, silver: 128.00 },
+      2026: { g24: 13293, silver: 175.00 }
+    };
+
+    // -----------------------------------------------------------------------
+    // FORMATTING & UI HELPERS
+    // -----------------------------------------------------------------------
+    function formatMoney(val) {
+      const num = isNaN(val) || val === null ? 0 : Number(val);
+      const sym = CURRENCY_SYMBOLS[currentCurrency] || '₹';
+      const locale = currentCurrency === 'INR' ? 'en-IN' : 'en-US';
+      return sym + num.toLocaleString(locale, {
+        minimumFractionDigits: currentCurrency === 'INR' ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      document.getElementById('toastText').textContent = msg;
+      bar.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => bar.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Report copied to clipboard!');
+      } catch (e) {
+        showToast('Could not auto-copy.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(tab) {
+      ['zakat', 'nisab', 'wirasat', 'fitrana'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (!sec || !btn) return;
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.className = 'px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 bg-slate-50 text-teal-950 shadow-sm cursor-pointer';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'px-4 py-3 text-xs sm:text-sm font-semibold rounded-t-xl transition-all flex items-center gap-2 text-teal-100 hover:bg-teal-800/50 cursor-pointer';
+        }
+      });
+      if (tab === 'nisab') calculateNisabAndQurbani();
+      if (tab === 'wirasat') syncWirasatLocksAndCalc();
+      if (tab === 'fitrana') {
+        calculateFitranaAndExtras();
+        calculateHijriHawl();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. LOCATION, CURRENCY & 50-YEAR HISTORICAL / LIVE RATE ENGINE
+    // -----------------------------------------------------------------------
+    function handleLocationChange() {
+      const locSel = document.getElementById('locationMarket');
+      const opt = locSel.options[locSel.selectedIndex];
+      const curr = opt.getAttribute('data-curr') || 'INR';
+      currentCurrency = curr;
+      document.getElementById('globalCurrency').value = curr;
+      updateCurrencySymbols();
+
+      document.getElementById('zakatDateInput').value = '2026-12-06';
+      document.getElementById('quickYearJump').value = '0';
+
+      document.getElementById('rateGold24').value = opt.getAttribute('data-g24');
+      document.getElementById('rateGold22').value = opt.getAttribute('data-g22');
+      document.getElementById('rateGold18').value = opt.getAttribute('data-g18');
+      document.getElementById('rateSilver').value = opt.getAttribute('data-silver');
+      document.getElementById('rateSourceBadge').textContent = `${opt.text.split('(')[0].trim()} Calibrated Rate`;
+
+      const defaultQurbaniCost = { INR: 3500, USD: 120, SAR: 450, AED: 450, GBP: 95, EUR: 110 };
+      document.getElementById('qurbaniShareCost').value = defaultQurbaniCost[curr] || 120;
+
+      updateFitranaPreset();
+      calculateZakat();
+      calculateNisabAndQurbani();
+      syncWirasatLocksAndCalc();
+    }
+
+    function handleCurrencyChange() {
+      currentCurrency = document.getElementById('globalCurrency').value;
+      updateCurrencySymbols();
+      applyHistoricalOrCurrentRate();
+      updateFitranaPreset();
+      calculateNisabAndQurbani();
+      syncWirasatLocksAndCalc();
+    }
+
+    function updateCurrencySymbols() {
+      const sym = (CURRENCY_SYMBOLS[currentCurrency] || '₹').trim();
+      document.querySelectorAll('.curr-sym').forEach(el => el.textContent = sym);
+    }
+
+    function syncCaratsFrom24K() {
+      const g24 = parseFloat(document.getElementById('rateGold24').value) || 0;
+      document.getElementById('rateGold22').value = Number((g24 * (22 / 24)).toFixed(2));
+      document.getElementById('rateGold18').value = Number((g24 * (18 / 24)).toFixed(2));
+    }
+
+    function jumpYearsBack() {
+      const yearsBack = parseInt(document.getElementById('quickYearJump').value) || 0;
+      const targetYear = 2026 - yearsBack;
+      document.getElementById('zakatDateInput').value = `${targetYear}-12-06`;
+      applyHistoricalOrCurrentRate();
+    }
+
+    function applyHistoricalOrCurrentRate() {
+      const dateStr = document.getElementById('zakatDateInput').value || '2026-12-06';
+      const year = Math.min(2026, Math.max(1976, parseInt(dateStr.split('-')[0]) || 2026));
+      const badge = document.getElementById('rateSourceBadge');
+
+      if (year === 2026 && currentCurrency === 'INR') {
+        const locSel = document.getElementById('locationMarket');
+        const opt = locSel.options[locSel.selectedIndex];
+        if (opt.getAttribute('data-curr') === 'INR') {
+          document.getElementById('rateGold24').value = opt.getAttribute('data-g24');
+          document.getElementById('rateGold22').value = opt.getAttribute('data-g22');
+          document.getElementById('rateGold18').value = opt.getAttribute('data-g18');
+          document.getElementById('rateSilver').value = opt.getAttribute('data-silver');
+          badge.textContent = `${opt.text.split('(')[0].trim()} Calibrated Rate`;
+          calculateZakat();
+          calculateNisabAndQurbani();
+          return;
+        }
+      }
+
+      const hist = HISTORICAL_INR_RATES[year] || HISTORICAL_INR_RATES[2026];
+      const fx = CURRENCY_USD_FX[currentCurrency] || 1.0;
+      const scaleFromInr = currentCurrency === 'INR' ? 1.0 : (fx / CURRENCY_USD_FX.INR);
+
+      const g24 = Number((hist.g24 * scaleFromInr).toFixed(currentCurrency === 'INR' ? 0 : 2));
+      const silver = Number((hist.silver * scaleFromInr).toFixed(2));
+
+      document.getElementById('rateGold24').value = g24;
+      document.getElementById('rateGold22').value = Number((g24 * 0.92).toFixed(currentCurrency === 'INR' ? 0 : 2));
+      document.getElementById('rateGold18').value = Number((g24 * 0.753).toFixed(currentCurrency === 'INR' ? 0 : 2));
+      document.getElementById('rateSilver').value = silver;
+
+      badge.textContent = year === 2026 ? '2026 Spot Rate' : `Historical Archive (${year})`;
+      calculateZakat();
+      calculateNisabAndQurbani();
+    }
+
+    async function fetchLiveOnlineRates() {
+      const btn = document.getElementById('fetchOnlineBtn');
+      const badge = document.getElementById('rateSourceBadge');
+      btn.disabled = true;
+      badge.textContent = 'Syncing Live Feed...';
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch('https://data-asg.goldprice.org/dbXRates/USD', { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.items && data.items[0]) {
+            const ozToGram = 31.1034768;
+            const usdGoldGram = data.items[0].xauPrice / ozToGram;
+            const usdSilverGram = data.items[0].xagPrice / ozToGram;
+            const fx = CURRENCY_USD_FX[currentCurrency] || 1.0;
+            // Apply Indian import/GST parity factor if INR
+            const regionalFactor = currentCurrency === 'INR' ? 1.085 : 1.0;
+            const g24 = Number((usdGoldGram * fx * regionalFactor).toFixed(currentCurrency === 'INR' ? 0 : 2));
+            const sil = Number((usdSilverGram * fx * regionalFactor).toFixed(2));
+            if (g24 > 0) {
+              document.getElementById('rateGold24').value = g24;
+              syncCaratsFrom24K();
+              document.getElementById('rateSilver').value = sil;
+              badge.textContent = 'Live Online Spot Synced';
+              calculateZakat();
+              calculateNisabAndQurbani();
+              showToast('Live bullion spot prices synced!');
+              btn.disabled = false;
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to calibrated city table seamlessly when offline or CORS-restricted
+      }
+
+      handleLocationChange();
+      badge.textContent = 'Calibrated Local Rate (Offline Ready)';
+      showToast('Applied calibrated local market rates.');
+      btn.disabled = false;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. ZAKAT CALCULATOR ENGINE (INCLUDING LIVESTOCK & VEHICLES)
+    // -----------------------------------------------------------------------
+    function getCamelRuling(n) {
+      if (n < 5) return null;
+      if (n <= 9) return '1 Sheep or Goat (1 yr+)';
+      if (n <= 14) return '2 Sheep or Goats';
+      if (n <= 19) return '3 Sheep or Goats';
+      if (n <= 24) return '4 Sheep or Goats';
+      if (n <= 35) return '1 Bint Makhad (1-yr-old she-camel)';
+      if (n <= 45) return '1 Bint Labun (2-yr-old she-camel)';
+      if (n <= 60) return '1 Hiqqah (3-yr-old she-camel)';
+      if (n <= 75) return "1 Jadh'ah (4-yr-old she-camel)";
+      if (n <= 90) return '2 Bint Labun (two 2-yr-old she-camels)';
+      if (n <= 120) return '2 Hiqqah (two 3-yr-old she-camels)';
+      let bestH = 0, bestB = 0, minRem = n;
+      for (let h = 0; h * 50 <= n; h++) {
+        const remAfter = n - h * 50;
+        const b = Math.floor(remAfter / 40);
+        const rem = remAfter - b * 40;
+        if (rem < minRem) { minRem = rem; bestH = h; bestB = b; }
+      }
+      const out = [];
+      if (bestH > 0) out.push(`${bestH} Hiqqah (3-yr she-camel)`);
+      if (bestB > 0) out.push(`${bestB} Bint Labun (2-yr she-camel)`);
+      return out.join(' + ');
+    }
+
+    function getCowRuling(n) {
+      if (n < 30) return null;
+      if (n <= 39) return "1 Tabi' or Tabi'ah (1-yr-old calf)";
+      if (n <= 59) return '1 Musinnah (2-yr-old cow)';
+      let bestM = 0, bestT = 0, minRem = n;
+      for (let m = 0; m * 40 <= n; m++) {
+        const remAfter = n - m * 40;
+        const t = Math.floor(remAfter / 30);
+        const rem = remAfter - t * 30;
+        if (rem < minRem) { minRem = rem; bestM = m; bestT = t; }
+      }
+      const out = [];
+      if (bestM > 0) out.push(`${bestM} Musinnah (2-yr cow)`);
+      if (bestT > 0) out.push(`${bestT} Tabi' (1-yr calf)`);
+      return out.join(' + ');
+    }
+
+    function getSheepRuling(n) {
+      if (n < 40) return null;
+      if (n <= 120) return '1 Sheep or Goat';
+      if (n <= 200) return '2 Sheep or Goats';
+      if (n <= 399) return '3 Sheep or Goats';
+      return `${Math.floor(n / 100)} Sheep or Goats (1 per 100)`;
+    }
+
+    function calculateZakat() {
+      const r24 = parseFloat(document.getElementById('rateGold24').value) || 0;
+      const r22 = parseFloat(document.getElementById('rateGold22').value) || 0;
+      const r18 = parseFloat(document.getElementById('rateGold18').value) || 0;
+      const rSil = parseFloat(document.getElementById('rateSilver').value) || 0;
+
+      const nisabBasis = document.getElementById('nisabBasis').value;
+      const madhhab = document.getElementById('zakatMadhhab').value;
+      const hawl = document.getElementById('zakatHawl').value;
+
+      document.getElementById('jumhurJewelryHint').classList.toggle('hidden', madhhab !== 'jumhur');
+
+      const unitMult = parseFloat(document.getElementById('metalWeightUnit').value) || 1;
+      const unitNames = { '1': 'Grams', '11.664': 'Tolas', '8': 'Pavans' };
+      document.querySelectorAll('.unit-label').forEach(el => el.textContent = unitNames[String(unitMult)] || 'Grams');
+
+      const g24 = (parseFloat(document.getElementById('qtyGold24').value) || 0) * unitMult;
+      const g22 = (parseFloat(document.getElementById('qtyGold22').value) || 0) * unitMult;
+      const g18 = (parseFloat(document.getElementById('qtyGold18').value) || 0) * unitMult;
+      const sil = (parseFloat(document.getElementById('qtySilver').value) || 0) * unitMult;
+
+      const metalsVal = (g24 * r24) + (g22 * r22) + (g18 * r18) + (sil * rSil);
+
+      const cashVal = (parseFloat(document.getElementById('valCashHand').value) || 0) +
+                      (parseFloat(document.getElementById('valCashBank').value) || 0) +
+                      (parseFloat(document.getElementById('valInvestments').value) || 0) +
+                      (parseFloat(document.getElementById('valLoansGiven').value) || 0);
+
+      const vehType = document.getElementById('vehicleUsageType').value;
+      document.getElementById('vehicleResaleBox').classList.toggle('hidden', vehType !== 'resale');
+      const vehResaleVal = vehType === 'resale' ? (parseFloat(document.getElementById('valVehicleResale').value) || 0) : 0;
+
+      const lsType = document.getElementById('livestockType').value;
+      document.getElementById('livestockHerdGrid').classList.toggle('hidden', lsType === 'trade');
+      document.getElementById('livestockTradeBox').classList.toggle('hidden', lsType !== 'trade');
+
+      let lsTradeVal = 0;
+      const livestockObligations = [];
+      if (lsType === 'trade') {
+        lsTradeVal = parseFloat(document.getElementById('valLivestockTrade').value) || 0;
+      } else if (lsType === 'saimah' && hawl === 'yes') {
+        const camels = parseInt(document.getElementById('countCamels').value) || 0;
+        const cows = parseInt(document.getElementById('countCows').value) || 0;
+        const sheep = parseInt(document.getElementById('countSheep').value) || 0;
+        const cRule = getCamelRuling(camels);
+        const bRule = getCowRuling(cows);
+        const sRule = getSheepRuling(sheep);
+        if (cRule) livestockObligations.push(`Camels (${camels}): ${cRule}`);
+        if (bRule) livestockObligations.push(`Cows/Buffaloes (${cows}): ${bRule}`);
+        if (sRule) livestockObligations.push(`Sheep/Goats (${sheep}): ${sRule}`);
+      }
+
+      const businessVal = (parseFloat(document.getElementById('valBusinessStock').value) || 0) +
+                          (parseFloat(document.getElementById('valResaleProp').value) || 0) +
+                          (parseFloat(document.getElementById('valRentalSaved').value) || 0) +
+                          vehResaleVal + lsTradeVal;
+
+      const grossVal = metalsVal + cashVal + businessVal;
+      const debtVal = (parseFloat(document.getElementById('debtPersonal').value) || 0) +
+                      (parseFloat(document.getElementById('debtBusiness').value) || 0);
+      const netVal = Math.max(0, grossVal - debtVal);
+
+      const nisabThreshold = nisabBasis === 'silver' ? (612.36 * rSil) : (87.48 * r24);
+
+      document.getElementById('displayNisabThreshold').textContent = formatMoney(nisabThreshold);
+      document.getElementById('displayMetalsVal').textContent = formatMoney(metalsVal);
+      document.getElementById('displayCashVal').textContent = formatMoney(cashVal);
+      document.getElementById('displayBusinessVal').textContent = formatMoney(businessVal);
+      document.getElementById('displayGrossVal').textContent = formatMoney(grossVal);
+      document.getElementById('displayDebtVal').textContent = '- ' + formatMoney(debtVal);
+      document.getElementById('displayNetVal').textContent = formatMoney(netVal);
+
+      const lsContainer = document.getElementById('livestockDueContainer');
+      const lsList = document.getElementById('livestockDueItems');
+      if (livestockObligations.length > 0) {
+        lsContainer.classList.remove('hidden');
+        lsList.innerHTML = livestockObligations.map(x => `<li>${x}</li>`).join('');
+      } else {
+        lsContainer.classList.add('hidden');
+      }
+
+      const badge = document.getElementById('zakatStatusBadge');
+      const dueEl = document.getElementById('displayZakatDue');
+      const noteEl = document.getElementById('displayZakatNote');
+      const asnafBox = document.getElementById('asnafSplitBox');
+
+      const monetaryEligible = (netVal >= nisabThreshold && nisabThreshold > 0 && hawl === 'yes');
+      const livestockEligible = livestockObligations.length > 0;
+
+      if (monetaryEligible || livestockEligible) {
+        const zakatPayable = monetaryEligible ? netVal * 0.025 : 0;
+        dueEl.textContent = formatMoney(zakatPayable);
+        badge.textContent = 'Zakat Obligatory';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-teal-950';
+        noteEl.textContent = monetaryEligible
+          ? `Net wealth exceeds Nisab (${formatMoney(nisabThreshold)}) with 1 Lunar Year completed.`
+          : `Zakat al-An'am is due on your free-grazing livestock.`;
+
+        if (zakatPayable > 0) {
+          asnafBox.classList.remove('hidden');
+          document.getElementById('asnafFuqara').textContent = formatMoney(zakatPayable * 0.40);
+          document.getElementById('asnafMasakin').textContent = formatMoney(zakatPayable * 0.30);
+          document.getElementById('asnafGharimin').textContent = formatMoney(zakatPayable * 0.15);
+          document.getElementById('asnafSabil').textContent = formatMoney(zakatPayable * 0.15);
+        } else {
+          asnafBox.classList.add('hidden');
+        }
+      } else if (netVal >= nisabThreshold && nisabThreshold > 0 && hawl === 'no') {
+        dueEl.textContent = formatMoney(0);
+        badge.textContent = 'Hawl Incomplete';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950';
+        noteEl.textContent = `Above Nisab, but Zakat becomes obligatory once 1 Lunar Year (354 days) passes.`;
+        asnafBox.classList.add('hidden');
+      } else {
+        dueEl.textContent = formatMoney(0);
+        badge.textContent = 'Below Nisab';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-200 border border-teal-600';
+        noteEl.textContent = `Net zakatable wealth is below Nisab (${formatMoney(nisabThreshold)}). No Zakat due.`;
+        asnafBox.classList.add('hidden');
+      }
+    }
+
+    function resetZakatForm() {
+      ['qtyGold24', 'qtyGold22', 'qtyGold18', 'qtySilver', 'valCashHand', 'valCashBank', 'valInvestments', 'valLoansGiven', 'valBusinessStock', 'valResaleProp', 'valRentalSaved', 'valVehicleResale', 'countCamels', 'countCows', 'countSheep', 'valLivestockTrade', 'debtPersonal', 'debtBusiness'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('vehicleUsageType').value = 'personal';
+      document.getElementById('livestockType').value = 'saimah';
+      calculateZakat();
+      showToast('Zakat fields cleared.');
+    }
+
+    function copyZakatReport() {
+      const text = `AHLUS SUNNAH ZAKAT REPORT\n` +
+        `Date: ${document.getElementById('zakatDateInput').value}\n` +
+        `Active Nisab: ${document.getElementById('displayNisabThreshold').textContent}\n` +
+        `Net Zakatable Wealth: ${document.getElementById('displayNetVal').textContent}\n` +
+        `TOTAL ZAKAT PAYABLE (2.5%): ${document.getElementById('displayZakatDue').textContent}`;
+      copyToClipboard(text);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. SAHEB-E-NISAB & QURBANI (UDHIYAH) ENGINE
+    // -----------------------------------------------------------------------
+    function importZakatToNisab() {
+      const r24 = parseFloat(document.getElementById('rateGold24').value) || 0;
+      const r22 = parseFloat(document.getElementById('rateGold22').value) || 0;
+      const r18 = parseFloat(document.getElementById('rateGold18').value) || 0;
+      const rSil = parseFloat(document.getElementById('rateSilver').value) || 0;
+      const unitMult = parseFloat(document.getElementById('metalWeightUnit').value) || 1;
+
+      const goldVal = ((parseFloat(document.getElementById('qtyGold24').value) || 0) * unitMult * r24) +
+                      ((parseFloat(document.getElementById('qtyGold22').value) || 0) * unitMult * r22) +
+                      ((parseFloat(document.getElementById('qtyGold18').value) || 0) * unitMult * r18);
+      const silVal = (parseFloat(document.getElementById('qtySilver').value) || 0) * unitMult * rSil;
+      const cashVal = (parseFloat(document.getElementById('valCashHand').value) || 0) +
+                      (parseFloat(document.getElementById('valCashBank').value) || 0);
+      const tradeVal = (parseFloat(document.getElementById('valInvestments').value) || 0) +
+                       (parseFloat(document.getElementById('valBusinessStock').value) || 0) +
+                       (parseFloat(document.getElementById('valResaleProp').value) || 0);
+      const debtVal = (parseFloat(document.getElementById('debtPersonal').value) || 0) +
+                      (parseFloat(document.getElementById('debtBusiness').value) || 0);
+
+      document.getElementById('nqGold').value = goldVal > 0 ? Math.round(goldVal) : '';
+      document.getElementById('nqSilver').value = silVal > 0 ? Math.round(silVal) : '';
+      document.getElementById('nqCash').value = cashVal > 0 ? Math.round(cashVal) : '';
+      document.getElementById('nqTrade').value = tradeVal > 0 ? Math.round(tradeVal) : '';
+      document.getElementById('nqDebt').value = debtVal > 0 ? Math.round(debtVal) : '';
+
+      calculateNisabAndQurbani();
+      showToast('Imported asset totals from Zakat Calculator!');
+    }
+
+    function calculateNisabAndQurbani() {
+      const rSil = parseFloat(document.getElementById('rateSilver').value) || 0;
+      const silverNisab = 612.36 * rSil;
+      document.getElementById('nqBenchDisplay').textContent = formatMoney(silverNisab);
+
+      const madhhab = document.getElementById('nqMadhhab').value;
+      const members = parseInt(document.getElementById('nqFamilyCount').value) || 1;
+
+      const zakatGross = (parseFloat(document.getElementById('nqGold').value) || 0) +
+                         (parseFloat(document.getElementById('nqSilver').value) || 0) +
+                         (parseFloat(document.getElementById('nqCash').value) || 0) +
+                         (parseFloat(document.getElementById('nqTrade').value) || 0);
+      const surplusAssets = (parseFloat(document.getElementById('nqSurplusProp').value) || 0) +
+                            (parseFloat(document.getElementById('nqSurplusVeh').value) || 0) +
+                            (parseFloat(document.getElementById('nqSurplusItems').value) || 0);
+      const debt = parseFloat(document.getElementById('nqDebt').value) || 0;
+
+      const netZakat = Math.max(0, zakatGross - debt);
+      const totalQurbaniWorth = Math.max(0, zakatGross + surplusAssets - debt);
+
+      document.getElementById('nqZakatNetDisplay').textContent = formatMoney(netZakat);
+      document.getElementById('nqSurplusDisplay').textContent = formatMoney(surplusAssets);
+      document.getElementById('nqTotalWorthDisplay').textContent = formatMoney(totalQurbaniWorth);
+
+      const isZakatNisab = netZakat >= silverNisab && silverNisab > 0;
+      const isQurbaniNisab = totalQurbaniWorth >= silverNisab && silverNisab > 0;
+
+      document.getElementById('nqZakatRuling').textContent = isZakatNisab
+        ? 'Saheb-e-Nisab — 2.5% Zakat Due (once 1 Lunar Year completes)'
+        : 'Below Zakat Nisab — Eligible to Receive Zakat';
+
+      const badge = document.getElementById('nqBadge');
+      const qRuling = document.getElementById('nqQurbaniRuling');
+      const qSub = document.getElementById('nqQurbaniSub');
+      const costOut = document.getElementById('nqCostOutput');
+      const costSub = document.getElementById('nqCostSub');
+
+      const animal = document.getElementById('qurbaniAnimal').value;
+      const shareCost = parseFloat(document.getElementById('qurbaniShareCost').value) || 0;
+
+      if (isQurbaniNisab || madhhab === 'jumhur') {
+        badge.textContent = isQurbaniNisab ? 'Saheb-e-Nisab' : 'Below Nisab';
+        badge.className = isQurbaniNisab
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-teal-950'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-200 border border-teal-600';
+
+        if (madhhab === 'hanafi') {
+          qRuling.textContent = `WAJIB (Obligatory) — ${members} Share(s) Required`;
+          qSub.textContent = `Net assets + surplus items (${formatMoney(totalQurbaniWorth)}) meet Silver Nisab (${formatMoney(silverNisab)}).`;
+        } else {
+          qRuling.textContent = `Sunnah Mu'akkadah — ${members} Share(s)`;
+          qSub.textContent = `Under Shafi'i/Maliki/Hanbali fiqh, Qurbani is a strongly emphasized Sunnah for every financially able household.`;
+        }
+
+        let units = members;
+        let desc = `${members} x (1/7th Cow/Buffalo Share)`;
+        if (animal === 'goat') {
+          desc = `${members} Full Goat(s) / Sheep`;
+        } else if (animal === 'full_cow') {
+          units = Math.ceil(members / 7);
+          desc = `${units} Full Cow(s)/Buffalo(es) (covers up to ${units * 7} shares)`;
+        } else if (animal === 'full_camel') {
+          units = Math.ceil(members / 7);
+          desc = `${units} Full Camel(s) (covers up to ${units * 7} shares)`;
+        }
+
+        costOut.textContent = `${members} Share(s) — ${formatMoney(units * shareCost)}`;
+        costSub.textContent = `${desc} @ ${formatMoney(shareCost)} per unit.`;
+      } else {
+        badge.textContent = 'Not Saheb-e-Nisab';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-teal-800 text-teal-200 border border-teal-600';
+        qRuling.textContent = 'Qurbani Not Obligatory (Below Nisab)';
+        qSub.textContent = `Net worth (${formatMoney(totalQurbaniWorth)}) is below Silver Nisab (${formatMoney(silverNisab)}).`;
+        costOut.textContent = `0 Wajib Shares (${formatMoney(0)})`;
+        costSub.textContent = `You are eligible to receive Zakat & Qurbani meat.`;
+      }
+    }
+
+    function copyNisabReport() {
+      const text = `AHLUS SUNNAH SAHEB-E-NISAB & QURBANI VERDICT\n` +
+        `Silver Nisab Benchmark: ${document.getElementById('nqBenchDisplay').textContent}\n` +
+        `Total Qurbani Net Worth: ${document.getElementById('nqTotalWorthDisplay').textContent}\n` +
+        `Status: ${document.getElementById('nqBadge').textContent}\n` +
+        `Qurbani Ruling: ${document.getElementById('nqQurbaniRuling').textContent}\n` +
+        `Estimated Cost: ${document.getElementById('nqCostOutput').textContent}`;
+      copyToClipboard(text);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. SMART WIRASAT (ISLAMIC INHERITANCE) ENGINE WITH REAL-TIME HAJB LOCKING
+    // -----------------------------------------------------------------------
+    function setHeirLockState(selectId, lockBadgeId, cardId, isLocked, lockReasonText) {
+      const sel = document.getElementById(selectId);
+      const badge = document.getElementById(lockBadgeId);
+      const card = document.getElementById(cardId);
+      if (!sel || !badge || !card) return;
+
+      if (isLocked) {
+        sel.value = '0';
+        sel.disabled = true;
+        badge.textContent = lockReasonText || 'Blocked';
+        badge.classList.remove('hidden');
+        card.classList.add('opacity-60', 'bg-slate-100');
+      } else {
+        sel.disabled = false;
+        badge.classList.add('hidden');
+        card.classList.remove('opacity-60', 'bg-slate-100');
+      }
+    }
+
+    function syncWirasatLocksAndCalc() {
+      const gender = document.getElementById('wirasatGender').value;
+      const marital = document.getElementById('wirasatMarital').value;
+
+      // 1. Marital & Gender Locks
+      const lockWives = (marital === 'unmarried' || gender === 'female');
+      const lockHusband = (marital === 'unmarried' || gender === 'male');
+      setHeirLockState('selWives', 'lockWives', 'cardWives', lockWives, marital === 'unmarried' ? 'Unmarried' : 'N/A');
+      setHeirLockState('selHusband', 'lockHusband', 'cardHusband', lockHusband, marital === 'unmarried' ? 'Unmarried' : 'N/A');
+
+      // Read primary blockers
+      const sons = parseInt(document.getElementById('selSons').value) || 0;
+      const daughters = parseInt(document.getElementById('selDaughters').value) || 0;
+      const father = parseInt(document.getElementById('selFather').value) || 0;
+      const mother = parseInt(document.getElementById('selMother').value) || 0;
+
+      // 2. Real-Time Hajb Hirman (Blocking) Locks
+      // Sons block Grandsons & Granddaughters
+      setHeirLockState('selGrandsons', 'lockGrandsons', 'cardGrandsons', sons > 0, 'Blocked by Son');
+
+      const grandsons = parseInt(document.getElementById('selGrandsons').value) || 0;
+      const gdBlockedByTwoDaughters = (sons === 0 && daughters >= 2 && grandsons === 0);
+      setHeirLockState(
+        'selGranddaughters',
+        'lockGranddaughters',
+        'cardGranddaughters',
+        sons > 0 || gdBlockedByTwoDaughters,
+        sons > 0 ? 'Blocked by Son' : '2/3 Quota Full'
+      );
+
+      // Father blocks Paternal Grandfather; Mother blocks Grandmother
+      setHeirLockState('selGrandfather', 'lockGrandfather', 'cardGrandfather', father > 0, 'Blocked by Father');
+      setHeirLockState('selGrandmother', 'lockGrandmother', 'cardGrandmother', mother > 0, 'Blocked by Mother');
+
+      const grandfather = parseInt(document.getElementById('selGrandfather').value) || 0;
+      const granddaughters = parseInt(document.getElementById('selGranddaughters').value) || 0;
+
+      // Full & Paternal Siblings blocked by Son, Grandson, Father, or Paternal Grandfather (Hanafi rule)
+      const siblingsBlockedByAscDesc = (sons > 0 || grandsons > 0 || father > 0 || grandfather > 0);
+      const blockerLabel = sons > 0 ? 'Blocked by Son' : (grandsons > 0 ? 'Blocked by Grandson' : (father > 0 ? 'Blocked by Father' : 'Blocked by Dada'));
+
+      setHeirLockState('selFullBros', 'lockFullBros', 'cardFullBros', siblingsBlockedByAscDesc, blockerLabel);
+      setHeirLockState('selFullSis', 'lockFullSis', 'cardFullSis', siblingsBlockedByAscDesc, blockerLabel);
+
+      const fullBros = parseInt(document.getElementById('selFullBros').value) || 0;
+      const fullSis = parseInt(document.getElementById('selFullSis').value) || 0;
+
+      // Paternal siblings also blocked by Full Brother or Full Sister acting as 'Asabah with Daughters
+      const fullSisAsabah = (fullSis > 0 && (daughters > 0 || granddaughters > 0));
+      const patBlocked = siblingsBlockedByAscDesc || fullBros > 0 || fullSisAsabah;
+      const patLabel = siblingsBlockedByAscDesc ? blockerLabel : (fullBros > 0 ? 'Blocked by Full Bro' : 'Blocked by Full Sis');
+
+      setHeirLockState('selPatBros', 'lockPatBros', 'cardPatBros', patBlocked, patLabel);
+
+      const patBros = parseInt(document.getElementById('selPatBros').value) || 0;
+      const patSisBlocked = patBlocked || (fullSis >= 2 && patBros === 0);
+      const patSisLabel = patBlocked ? patLabel : '2/3 Quota Full';
+      setHeirLockState('selPatSis', 'lockPatSis', 'cardPatSis', patSisBlocked, patSisLabel);
+
+      // Maternal siblings blocked by ANY child/grandchild or Father/Grandfather
+      const hasAnyChildOrGrandchild = (sons > 0 || daughters > 0 || grandsons > 0 || granddaughters > 0);
+      const matBlocked = hasAnyChildOrGrandchild || father > 0 || grandfather > 0;
+      const matLabel = hasAnyChildOrGrandchild ? 'Blocked by Child' : 'Blocked by Father/Dada';
+      setHeirLockState('selMatSibs', 'lockMatSibs', 'cardMatSibs', matBlocked, matLabel);
+
+      calculateWirasat();
+    }
+
+    function resetWirasatForm() {
+      ['selWives', 'selHusband', 'selFather', 'selMother', 'selSons', 'selDaughters', 'selGrandsons', 'selGranddaughters', 'selGrandfather', 'selGrandmother', 'selFullBros', 'selFullSis', 'selPatBros', 'selPatSis', 'selMatSibs'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '0';
+      });
+      syncWirasatLocksAndCalc();
+      showToast('Wirasat heirs reset.');
+    }
+
+    function calculateWirasat() {
+      const gross = parseFloat(document.getElementById('estateGross').value) || 0;
+      const funeral = parseFloat(document.getElementById('estateFuneral').value) || 0;
+      const debts = parseFloat(document.getElementById('estateDebts').value) || 0;
+      let wasiyyah = parseFloat(document.getElementById('estateWasiyyah').value) || 0;
+
+      const afterDebts = Math.max(0, gross - funeral - debts);
+      const maxWasiyyah = afterDebts / 3;
+      const warnEl = document.getElementById('wasiyyahCapNote');
+
+      if (wasiyyah > maxWasiyyah && afterDebts > 0) {
+        wasiyyah = maxWasiyyah;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+
+      const netEstate = Math.max(0, afterDebts - wasiyyah);
+      document.getElementById('wirasatNetEstateDisplay').textContent = formatMoney(netEstate);
+
+      const wives = parseInt(document.getElementById('selWives').value) || 0;
+      const husband = parseInt(document.getElementById('selHusband').value) || 0;
+      const father = parseInt(document.getElementById('selFather').value) || 0;
+      const mother = parseInt(document.getElementById('selMother').value) || 0;
+      const sons = parseInt(document.getElementById('selSons').value) || 0;
+      const daughters = parseInt(document.getElementById('selDaughters').value) || 0;
+      const grandsons = parseInt(document.getElementById('selGrandsons').value) || 0;
+      const granddaughters = parseInt(document.getElementById('selGranddaughters').value) || 0;
+      const grandfather = parseInt(document.getElementById('selGrandfather').value) || 0;
+      const grandmother = parseInt(document.getElementById('selGrandmother').value) || 0;
+      const fullBros = parseInt(document.getElementById('selFullBros').value) || 0;
+      const fullSis = parseInt(document.getElementById('selFullSis').value) || 0;
+      const patBros = parseInt(document.getElementById('selPatBros').value) || 0;
+      const patSis = parseInt(document.getElementById('selPatSis').value) || 0;
+      const matSibs = parseInt(document.getElementById('selMatSibs').value) || 0;
+
+      const hasMaleDesc = (sons > 0 || grandsons > 0);
+      const hasAnyDesc = (sons > 0 || daughters > 0 || grandsons > 0 || granddaughters > 0);
+      const totalSibs = fullBros + fullSis + patBros + patSis + matSibs;
+
+      const shares = [];
+      const notes = [];
+      let caseBadge = 'Standard Distribution';
+
+      // 1. Spouse
+      let spouseRatio = 0;
+      if (husband > 0) {
+        spouseRatio = hasAnyDesc ? 0.25 : 0.5;
+        shares.push({
+          name: 'Husband', count: 1, fraction: hasAnyDesc ? '1/4' : '1/2',
+          type: 'Fixed (Dhawul Furud)', fixedRatio: spouseRatio, isAsabah: false,
+          note: hasAnyDesc ? '1/4 due to surviving children/grandchildren' : '1/2 as there are no children/grandchildren'
+        });
+      } else if (wives > 0) {
+        spouseRatio = hasAnyDesc ? 0.125 : 0.25;
+        shares.push({
+          name: wives > 1 ? 'Wives (Shared Equally)' : 'Wife', count: wives, fraction: hasAnyDesc ? '1/8' : '1/4',
+          type: 'Fixed (Dhawul Furud)', fixedRatio: spouseRatio, isAsabah: false,
+          note: hasAnyDesc ? '1/8 shared equally due to children/grandchildren' : '1/4 shared equally as there are no children'
+        });
+      }
+
+      // Check Umariyyatayn (Spouse + Mother + Father only)
+      const isUmariyyatayn = ((husband > 0 || wives > 0) && mother > 0 && father > 0 && !hasAnyDesc && totalSibs < 2);
+
+      // 2. Mother
+      if (mother > 0) {
+        if (isUmariyyatayn) {
+          const mRatio = (1 - spouseRatio) / 3;
+          shares.push({
+            name: 'Mother', count: 1, fraction: '1/3 of Remainder',
+            type: 'Special (Umariyyatayn)', fixedRatio: mRatio, isAsabah: false,
+            note: '1/3 of remainder after Spouse share per consensus of Sahabah'
+          });
+          notes.push("<strong>Umariyyatayn Case Applied:</strong> With Spouse, Mother, and Father only, the Mother receives 1/3 of the remainder after the Spouse so the Father receives twice her share.");
+          caseBadge = 'Umariyyatayn Case';
+        } else {
+          const getsSixth = hasAnyDesc || totalSibs >= 2;
+          shares.push({
+            name: 'Mother', count: 1, fraction: getsSixth ? '1/6' : '1/3',
+            type: 'Fixed (Dhawul Furud)', fixedRatio: getsSixth ? (1 / 6) : (1 / 3), isAsabah: false,
+            note: getsSixth ? '1/6 due to children or 2+ siblings' : '1/3 as there are no children and fewer than 2 siblings'
+          });
+        }
+      }
+
+      // 3. Grandmother
+      if (grandmother > 0) {
+        shares.push({
+          name: grandmother > 1 ? 'Grandmothers (Shared)' : 'Grandmother', count: grandmother, fraction: '1/6',
+          type: 'Fixed (Dhawul Furud)', fixedRatio: 1 / 6, isAsabah: false,
+          note: '1/6 shared in absence of Mother'
+        });
+      }
+
+      // 4. Father & Grandfather
+      if (father > 0) {
+        if (hasMaleDesc) {
+          shares.push({ name: 'Father', count: 1, fraction: '1/6', type: 'Fixed (Dhawul Furud)', fixedRatio: 1 / 6, isAsabah: false, note: '1/6 fixed with Son/Grandson' });
+        } else if (hasAnyDesc) {
+          shares.push({ name: 'Father', count: 1, fraction: '1/6 + Residue', type: "Fixed + Residuary ('Asabah)", fixedRatio: 1 / 6, isAsabah: true, weight: 1, note: '1/6 fixed plus residue with female descendants' });
+        } else {
+          shares.push({ name: 'Father', count: 1, fraction: 'Residue', type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: 1, note: 'Takes remaining estate as closest male agnate' });
+        }
+      } else if (grandfather > 0) {
+        if (hasMaleDesc) {
+          shares.push({ name: 'Paternal Grandfather', count: 1, fraction: '1/6', type: 'Fixed (Dhawul Furud)', fixedRatio: 1 / 6, isAsabah: false, note: '1/6 fixed in absence of Father' });
+        } else if (hasAnyDesc) {
+          shares.push({ name: 'Paternal Grandfather', count: 1, fraction: '1/6 + Residue', type: "Fixed + Residuary ('Asabah)", fixedRatio: 1 / 6, isAsabah: true, weight: 1, note: '1/6 fixed plus residue in absence of Father' });
+        } else {
+          shares.push({ name: 'Paternal Grandfather', count: 1, fraction: 'Residue', type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: 1, note: 'Takes residue in absence of Father' });
+        }
+      }
+
+      // 5. Sons & Daughters
+      if (sons > 0) {
+        shares.push({
+          name: sons > 1 ? 'Sons' : 'Son', count: sons, fraction: daughters > 0 ? 'Residue (2:1)' : 'Residue',
+          type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: sons * 2,
+          note: daughters > 0 ? 'Shares residue with Daughters at 2:1 male-to-female ratio' : 'Shares residue equally among Sons'
+        });
+        if (daughters > 0) {
+          shares.push({
+            name: daughters > 1 ? 'Daughters' : 'Daughter', count: daughters, fraction: 'Residue (1:2)',
+            type: "Residuary ('Asabah bil-Ghayr)", fixedRatio: 0, isAsabah: true, weight: daughters,
+            note: 'Converted to residuary by Son(s) (1 share each vs 2 per Son)'
+          });
+        }
+      } else if (daughters > 0) {
+        shares.push({
+          name: daughters > 1 ? 'Daughters (Shared)' : 'Daughter', count: daughters, fraction: daughters === 1 ? '1/2' : '2/3',
+          type: 'Fixed (Dhawul Furud)', fixedRatio: daughters === 1 ? 0.5 : (2 / 3), isAsabah: false,
+          note: daughters === 1 ? '1/2 fixed share for single Daughter' : '2/3 shared equally among 2+ Daughters'
+        });
+      }
+
+      // 6. Grandsons & Granddaughters
+      if (grandsons > 0) {
+        shares.push({
+          name: grandsons > 1 ? "Son's Sons (Grandsons)" : "Son's Son (Grandson)", count: grandsons, fraction: granddaughters > 0 ? 'Residue (2:1)' : 'Residue',
+          type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: grandsons * 2,
+          note: 'Inherits residue in absence of direct Sons'
+        });
+        if (granddaughters > 0) {
+          shares.push({
+            name: granddaughters > 1 ? "Son's Daughters" : "Son's Daughter", count: granddaughters, fraction: 'Residue (1:2)',
+            type: "Residuary ('Asabah bil-Ghayr)", fixedRatio: 0, isAsabah: true, weight: granddaughters,
+            note: 'Shares residue with Grandsons at 1:2 ratio'
+          });
+        }
+      } else if (granddaughters > 0) {
+        if (daughters === 1) {
+          shares.push({
+            name: granddaughters > 1 ? "Son's Daughters (Shared)" : "Son's Daughter", count: granddaughters, fraction: '1/6',
+            type: 'Fixed (Takmilat al-Thuluthayn)', fixedRatio: 1 / 6, isAsabah: false,
+            note: '1/6 to complete the 2/3 female quota alongside 1 Daughter'
+          });
+        } else {
+          shares.push({
+            name: granddaughters > 1 ? "Son's Daughters (Shared)" : "Son's Daughter", count: granddaughters, fraction: granddaughters === 1 ? '1/2' : '2/3',
+            type: 'Fixed (Dhawul Furud)', fixedRatio: granddaughters === 1 ? 0.5 : (2 / 3), isAsabah: false,
+            note: "Takes Daughter's fixed share in absence of direct children"
+          });
+        }
+      }
+
+      // 7. Maternal Siblings
+      if (matSibs > 0) {
+        shares.push({
+          name: matSibs > 1 ? 'Maternal Siblings (Shared Equally)' : 'Maternal Sibling', count: matSibs, fraction: matSibs === 1 ? '1/6' : '1/3',
+          type: 'Fixed (Kalalah - Qur\'an 4:12)', fixedRatio: matSibs === 1 ? (1 / 6) : (1 / 3), isAsabah: false,
+          note: 'Maternal brothers and sisters share equally (1:1)'
+        });
+      }
+
+      // 8. Full Siblings
+      if (fullBros > 0) {
+        shares.push({
+          name: fullBros > 1 ? 'Full Brothers' : 'Full Brother', count: fullBros, fraction: fullSis > 0 ? 'Residue (2:1)' : 'Residue',
+          type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: fullBros * 2,
+          note: 'Inherits residue in absence of Male Descendants and Father'
+        });
+        if (fullSis > 0) {
+          shares.push({
+            name: fullSis > 1 ? 'Full Sisters' : 'Full Sister', count: fullSis, fraction: 'Residue (1:2)',
+            type: "Residuary ('Asabah bil-Ghayr)", fixedRatio: 0, isAsabah: true, weight: fullSis,
+            note: 'Shares residue with Full Brothers at 1:2 ratio'
+          });
+        }
+      } else if (fullSis > 0) {
+        if (daughters > 0 || granddaughters > 0) {
+          shares.push({
+            name: fullSis > 1 ? 'Full Sisters' : 'Full Sister', count: fullSis, fraction: 'Residue',
+            type: "Residuary ('Asabah ma'al Ghayr)", fixedRatio: 0, isAsabah: true, weight: fullSis,
+            note: 'Becomes residuary alongside Daughters/Granddaughters'
+          });
+        } else {
+          shares.push({
+            name: fullSis > 1 ? 'Full Sisters (Shared)' : 'Full Sister', count: fullSis, fraction: fullSis === 1 ? '1/2' : '2/3',
+            type: 'Fixed (Kalalah - Qur\'an 4:176)', fixedRatio: fullSis === 1 ? 0.5 : (2 / 3), isAsabah: false,
+            note: fullSis === 1 ? '1/2 fixed share in Kalalah' : '2/3 shared equally in Kalalah'
+          });
+        }
+      }
+
+      // 9. Paternal Half-Siblings
+      if (patBros > 0) {
+        shares.push({
+          name: patBros > 1 ? 'Paternal Half-Brothers' : 'Paternal Half-Brother', count: patBros, fraction: patSis > 0 ? 'Residue (2:1)' : 'Residue',
+          type: "Residuary ('Asabah)", fixedRatio: 0, isAsabah: true, weight: patBros * 2,
+          note: 'Takes residue in absence of Full Siblings'
+        });
+        if (patSis > 0) {
+          shares.push({
+            name: patSis > 1 ? 'Paternal Half-Sisters' : 'Paternal Half-Sister', count: patSis, fraction: 'Residue (1:2)',
+            type: "Residuary ('Asabah bil-Ghayr)", fixedRatio: 0, isAsabah: true, weight: patSis,
+            note: 'Shares residue with Paternal Brothers at 1:2 ratio'
+          });
+        }
+      } else if (patSis > 0) {
+        if (daughters > 0 || granddaughters > 0) {
+          shares.push({
+            name: patSis > 1 ? 'Paternal Half-Sisters' : 'Paternal Half-Sister', count: patSis, fraction: 'Residue',
+            type: "Residuary ('Asabah ma'al Ghayr)", fixedRatio: 0, isAsabah: true, weight: patSis,
+            note: 'Becomes residuary alongside Daughters/Granddaughters'
+          });
+        } else if (fullSis === 1) {
+          shares.push({
+            name: patSis > 1 ? 'Paternal Half-Sisters (Shared)' : 'Paternal Half-Sister', count: patSis, fraction: '1/6',
+            type: 'Fixed (Takmilat al-Thuluthayn)', fixedRatio: 1 / 6, isAsabah: false,
+            note: '1/6 to complete the 2/3 female quota alongside 1 Full Sister'
+          });
+        } else {
+          shares.push({
+            name: patSis > 1 ? 'Paternal Half-Sisters (Shared)' : 'Paternal Half-Sister', count: patSis, fraction: patSis === 1 ? '1/2' : '2/3',
+            type: 'Fixed (Dhawul Furud)', fixedRatio: patSis === 1 ? 0.5 : (2 / 3), isAsabah: false,
+            note: patSis === 1 ? '1/2 fixed share' : '2/3 shared equally'
+          });
+        }
+      }
+
+      // Resolve Totals: Awl, Residue, or Radd
+      const totalFixed = shares.reduce((s, item) => s + item.fixedRatio, 0);
+      const totalWeight = shares.reduce((s, item) => s + (item.isAsabah ? item.weight : 0), 0);
+      const EPS = 0.00001;
+
+      if (shares.length === 0) {
+        renderWirasatOutput([], netEstate, notes, 'No Heirs Selected');
+        return;
+      }
+
+      if (totalFixed > 1 + EPS) {
+        // 'AWL
+        shares.forEach(item => {
+          item.finalRatio = item.fixedRatio / totalFixed;
+          if (item.isAsabah) item.note += " (0% residue left due to 'Awl)";
+        });
+        caseBadge = "'Awl (Proportional Reduction)";
+        notes.push(`<strong>Doctrine of 'Awl Applied:</strong> Quranic fixed shares totaled ${(totalFixed * 100).toFixed(2)}% (>100%), so all fixed shares are scaled down proportionally.`);
+      } else if (totalWeight > 0) {
+        // RESIDUE ('Asabah)
+        const rem = Math.max(0, 1 - totalFixed);
+        shares.forEach(item => {
+          item.finalRatio = item.fixedRatio + (item.isAsabah ? rem * (item.weight / totalWeight) : 0);
+        });
+        if (!isUmariyyatayn) caseBadge = totalFixed > 0 ? "Fixed + Residuary ('Asabah)" : "Pure Residuary ('Asabah)";
+      } else if (totalFixed < 1 - EPS) {
+        // RADD
+        const surplus = 1 - totalFixed;
+        const bloodTotal = shares.reduce((s, item) => {
+          const isSpouse = item.name === 'Husband' || item.name.startsWith('Wife') || item.name.startsWith('Wives');
+          return s + (isSpouse ? 0 : item.fixedRatio);
+        }, 0);
+
+        if (bloodTotal > EPS) {
+          shares.forEach(item => {
+            const isSpouse = item.name === 'Husband' || item.name.startsWith('Wife') || item.name.startsWith('Wives');
+            if (isSpouse) {
+              item.finalRatio = item.fixedRatio;
+            } else {
+              item.finalRatio = item.fixedRatio + surplus * (item.fixedRatio / bloodTotal);
+              item.note += ' + Radd (surplus return)';
+            }
+          });
+          caseBadge = 'Radd (Surplus Return)';
+          notes.push(`<strong>Doctrine of Radd Applied:</strong> With no Residuary ('Asabah) heirs, the remaining ${(surplus * 100).toFixed(2)}% surplus is returned proportionally to blood relatives (excluding Spouse).`);
+        } else {
+          shares.forEach(item => item.finalRatio = item.fixedRatio);
+          caseBadge = 'Spouse Fixed Share Only';
+          notes.push(`<strong>Only Spouse Selected:</strong> Spouse receives their fixed share (${(totalFixed * 100).toFixed(2)}%). Remaining ${((1 - totalFixed) * 100).toFixed(2)}% goes to distant uterine kin (Dhawul Arham) or Bayt al-Mal.`);
+        }
+      } else {
+        shares.forEach(item => item.finalRatio = item.fixedRatio);
+        caseBadge = 'Exact Quranic Fixed Shares';
+      }
+
+      renderWirasatOutput(shares, netEstate, notes, caseBadge);
+    }
+
+    function renderWirasatOutput(shares, netEstate, notes, caseBadge) {
+      document.getElementById('wirasatCaseBadge').textContent = caseBadge;
+
+      const banner = document.getElementById('wirasatDoctrineBanner');
+      if (notes.length > 0) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = notes.join('<br>');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Blocked heirs summary
+      const blockedReasons = [];
+      [
+        ['selGrandsons', 'lockGrandsons', "Son's Sons (Grandsons)"],
+        ['selGranddaughters', 'lockGranddaughters', "Son's Daughters (Granddaughters)"],
+        ['selGrandfather', 'lockGrandfather', 'Paternal Grandfather'],
+        ['selGrandmother', 'lockGrandmother', 'Grandmother'],
+        ['selFullBros', 'lockFullBros', 'Full Brothers'],
+        ['selFullSis', 'lockFullSis', 'Full Sisters'],
+        ['selPatBros', 'lockPatBros', 'Paternal Half-Brothers'],
+        ['selPatSis', 'lockPatSis', 'Paternal Half-Sisters'],
+        ['selMatSibs', 'lockMatSibs', 'Maternal Siblings']
+      ].forEach(([selId, badgeId, label]) => {
+        const sel = document.getElementById(selId);
+        const badge = document.getElementById(badgeId);
+        if (sel && sel.disabled && badge) {
+          blockedReasons.push(`${label} — ${badge.textContent}`);
+        }
+      });
+
+      const blockedBox = document.getElementById('wirasatBlockedNote');
+      const blockedList = document.getElementById('wirasatBlockedList');
+      if (blockedReasons.length > 0 && shares.length > 0) {
+        blockedBox.classList.remove('hidden');
+        blockedList.innerHTML = blockedReasons.map(r => `<li>${r}</li>`).join('');
+      } else {
+        blockedBox.classList.add('hidden');
+      }
+
+      const tbody = document.getElementById('wirasatTableBody');
+      const tfoot = document.getElementById('wirasatTableFoot');
+      const barContainer = document.getElementById('wirasatVisualBarContainer');
+      const barEl = document.getElementById('wirasatVisualBar');
+      const legendEl = document.getElementById('wirasatVisualLegend');
+
+      if (shares.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 px-6 text-center text-slate-400">Select at least one surviving relative above to calculate exact Fara'id shares.</td></tr>`;
+        tfoot.innerHTML = '';
+        barContainer.classList.add('hidden');
+        return;
+      }
+
+      const barColors = ['bg-teal-700', 'bg-amber-500', 'bg-emerald-600', 'bg-indigo-600', 'bg-rose-500', 'bg-cyan-600', 'bg-purple-600'];
+      let totalPct = 0;
+      let totalAmt = 0;
+      let barHtml = '';
+      let legendHtml = '';
+
+      tbody.innerHTML = shares.map((item, idx) => {
+        const pct = item.finalRatio * 100;
+        const grpAmt = netEstate * item.finalRatio;
+        const eachAmt = grpAmt / item.count;
+        totalPct += pct;
+        totalAmt += grpAmt;
+
+        const color = barColors[idx % barColors.length];
+        if (pct > 0) {
+          barHtml += `<div style="width: ${pct.toFixed(2)}%" class="${color} h-full" title="${item.name}: ${pct.toFixed(2)}%"></div>`;
+          legendHtml += `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${color}"></span><strong>${item.name}:</strong> ${pct.toFixed(1)}%</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-4 px-5">
+              <div class="font-bold text-slate-900">${item.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${item.note}</div>
+            </td>
+            <td class="py-4 px-4 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-teal-100 text-teal-950 font-bold text-xs">${item.count}</span>
+            </td>
+            <td class="py-4 px-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">${item.fraction}</span>
+              <div class="text-[11px] text-slate-500 mt-1">${item.type}</div>
+            </td>
+            <td class="py-4 px-4 text-right font-semibold text-slate-700">${pct.toFixed(2)}%</td>
+            <td class="py-4 px-4 text-right font-bold text-teal-800">${formatMoney(eachAmt)}</td>
+            <td class="py-4 px-5 text-right font-extrabold text-slate-900">${formatMoney(grpAmt)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      barContainer.classList.remove('hidden');
+      barEl.innerHTML = barHtml;
+      legendEl.innerHTML = legendHtml;
+
+      const unallocated = Math.max(0, netEstate - totalAmt);
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="3" class="py-4 px-5 text-teal-950">
+            Total Distributed Estate (${caseBadge})
+            ${unallocated > 1 ? `<span class="block text-xs font-normal text-amber-800">Remaining Residue (Dhawul Arham / Bayt al-Mal): ${formatMoney(unallocated)}</span>` : ''}
+          </td>
+          <td class="py-4 px-4 text-right text-teal-950">${totalPct.toFixed(2)}%</td>
+          <td class="py-4 px-4 text-right text-slate-400">—</td>
+          <td class="py-4 px-5 text-right text-lg text-teal-950">${formatMoney(totalAmt)}</td>
+        </tr>
+      `;
+    }
+
+    function copyWirasatReport() {
+      const net = document.getElementById('wirasatNetEstateDisplay').textContent;
+      const badge = document.getElementById('wirasatCaseBadge').textContent;
+      const rows = document.querySelectorAll('#wirasatTableBody tr');
+      const lines = [
+        `AHLUS SUNNAH WIRASAT (INHERITANCE) REPORT`,
+        `Net Distributable Estate: ${net}`,
+        `Classification: ${badge}`,
+        `---------------------------------------------`
+      ];
+      rows.forEach(r => {
+        const tds = r.querySelectorAll('td');
+        if (tds.length === 6) {
+          const heir = tds[0].querySelector('div').textContent.trim();
+          const cnt = tds[1].textContent.trim();
+          const frac = tds[2].querySelector('span').textContent.trim();
+          const pct = tds[3].textContent.trim();
+          const each = tds[4].textContent.trim();
+          const tot = tds[5].textContent.trim();
+          lines.push(`${heir} (x${cnt}) | ${frac} (${pct}) | Each: ${each} | Total: ${tot}`);
+        }
+      });
+      copyToClipboard(lines.join('\n'));
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. FITRANA, USHR, EPF & HIJRI HAWL CALCULATORS
+    // -----------------------------------------------------------------------
+    function updateFitranaPreset() {
+      const sel = document.getElementById('fitranaStaple');
+      if (!sel) return;
+      const opt = sel.options[sel.selectedIndex];
+      const baseInr = parseFloat(opt.getAttribute('data-inr')) || 80;
+      const baseUsd = parseFloat(opt.getAttribute('data-usd')) || 5;
+      if (currentCurrency === 'INR') {
+        document.getElementById('fitranaPerPerson').value = baseInr;
+      } else {
+        const fx = CURRENCY_USD_FX[currentCurrency] || 1.0;
+        document.getElementById('fitranaPerPerson').value = Number((baseUsd * fx).toFixed(2));
+      }
+      calculateFitranaAndExtras();
+    }
+
+    function calculateFitranaAndExtras() {
+      const ratePerPerson = parseFloat(document.getElementById('fitranaPerPerson')?.value) || 0;
+      const members = parseInt(document.getElementById('fitranaMembers')?.value) || 0;
+      const fidyahDays = parseInt(document.getElementById('fidyahDays')?.value) || 0;
+      const kaffarahCount = parseInt(document.getElementById('kaffarahType')?.value) || 0;
+
+      const fitranaTotal = ratePerPerson * members;
+      const fidyahTotal = ratePerPerson * fidyahDays;
+      const kaffarahTotal = ratePerPerson * kaffarahCount;
+      const grandFitrana = fitranaTotal + fidyahTotal + kaffarahTotal;
+
+      document.getElementById('totalFitranaOutput').textContent = formatMoney(grandFitrana);
+      document.getElementById('fitranaBreakdownText').textContent =
+        `Fitrana (${members}x): ${formatMoney(fitranaTotal)} • Fidyah (${fidyahDays}d): ${formatMoney(fidyahTotal)} • Kaffarah: ${formatMoney(kaffarahTotal)}`;
+
+      const weightKg = parseFloat(document.getElementById('ushrWeightKg')?.value) || 0;
+      const harvestVal = parseFloat(document.getElementById('ushrTotalValue')?.value) || 0;
+      const ushrRate = parseFloat(document.getElementById('ushrIrrigation')?.value) || 0.10;
+      const ushrLabel = document.getElementById('ushrStatusLabel');
+      const ushrPayable = document.getElementById('ushrPayableDisplay');
+
+      if (weightKg >= 653 && harvestVal > 0) {
+        const due = harvestVal * ushrRate;
+        ushrLabel.textContent = `Nisab Reached (${weightKg} kg ≥ 653 kg) — ${(ushrRate * 100).toFixed(0)}% Due`;
+        ushrPayable.textContent = formatMoney(due);
+      } else if (weightKg > 0 && weightKg < 653) {
+        ushrLabel.textContent = `Below 5 Wasqs Nisab (${weightKg} kg < 653 kg) — Exempt`;
+        ushrPayable.textContent = formatMoney(0);
+      } else {
+        ushrLabel.textContent = 'Enter harvest weight & value (Nisab: 653 kg)';
+        ushrPayable.textContent = formatMoney(0);
+      }
+
+      const epf = parseFloat(document.getElementById('epfPrincipal')?.value) || 0;
+      const riba = parseFloat(document.getElementById('ribaInterestAmt')?.value) || 0;
+      document.getElementById('epfZakatOut').textContent = formatMoney(epf * 0.025);
+      document.getElementById('ribaPurgeOut').textContent = formatMoney(riba);
+    }
+
+    function formatHijriDate(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('en-TN-u-ca-islamic', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(dateObj) + ' AH';
+      } catch (e) {
+        return 'Hijri Calendar Active';
+      }
+    }
+
+    function calculateHijriHawl() {
+      const startVal = document.getElementById('hawlStartDate')?.value || '2026-12-06';
+      const basis = document.getElementById('calendarBasisSelect')?.value || 'lunar';
+      const startDate = new Date(startVal + 'T00:00:00');
+      const daysToAdd = basis === 'lunar' ? 354 : 365;
+      const nextDate = new Date(startDate.getTime() + daysToAdd * 86400000);
+
+      document.getElementById('hijriSelectedDisplay').textContent = formatHijriDate(startDate);
+      document.getElementById('nextHawlGregorian').textContent = nextDate.toLocaleDateString('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric'
+      });
+      document.getElementById('nextHawlHijri').textContent = formatHijriDate(nextDate);
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE APPLICATION ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.onload = function () {
+      try {
+        handleLocationChange();
+        syncWirasatLocksAndCalc();
+        calculateFitranaAndExtras();
+        calculateHijriHawl();
+      } catch (e) {
+        console.error('Initialization error:', e);
+      }
+    };
+  </script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>
